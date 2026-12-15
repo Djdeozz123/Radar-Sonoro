@@ -1,73 +1,2149 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radar Sonoro — App By MikeWzk</title>
-<meta name="description" content="Descubre canciones similares a la que busques.">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Sonoro — App By MikeWzk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              950: '#040507',
+              900: '#090c10',
+              850: '#0e1319',
+              800: '#141b24',
+              700: '#1d2734',
+            },
+            accent: {
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      background-color: #040507;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pro-card {
+      background-color: #090c10;
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow: inset 0 1px 0 0 rgba(52, 211, 153, 0.06), 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pro-card:hover {
+      background-color: #0d1218;
+      border-color: rgba(52, 211, 153, 0.52);
+      box-shadow: inset 0 1px 0 0 rgba(52, 211, 153, 0.12), 0 6px 22px rgba(16, 185, 129, 0.08);
+    }
+    .pro-card-active {
+      background-color: #0d141a;
+      border-color: rgba(52, 211, 153, 0.78);
+      box-shadow: inset 0 1px 0 0 rgba(52, 211, 153, 0.18), 0 0 0 1px rgba(16, 185, 129, 0.25), 0 8px 24px rgba(16, 185, 129, 0.12);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #182622;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #203630;
+    }
+  </style>
 </head>
-<body>
-<header>
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo" aria-hidden="true">♫</div>
-      <div><h1>Radar Sonoro</h1><p>App By MikeWzk</p></div>
+<body class="min-h-screen flex flex-col bg-[#040507] text-gray-100 selection:bg-accent-500/30 selection:text-accent-300">
+
+  <header class="sticky top-0 z-30 bg-[#040507]/95 backdrop-blur-md border-b border-emerald-500/25">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-400/40 shadow-[0_0_15px_rgba(16,185,129,0.12)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white truncate">Radar Sonoro</h1>
+            <p class="text-xs font-medium text-emerald-400/80 truncate">App By MikeWzk</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <form id="searchForm" class="flex items-center gap-2" autocomplete="off">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-emerald-400/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Escribe artista y canción..."
+              aria-label="Buscar canción o artista"
+              class="w-full bg-[#090c10] text-white placeholder-gray-500 border border-emerald-500/30 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-10 pr-9 py-2.5 text-sm sm:text-base outline-none transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Limpiar búsqueda"
+              aria-label="Limpiar búsqueda"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-emerald-300 p-1 rounded-lg transition"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <button
+            id="searchSubmitBtn"
+            type="submit"
+            class="bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-[#040507] font-semibold border border-emerald-300/40 shadow-[0_0_16px_rgba(16,185,129,0.2)] px-4 sm:px-5 py-2.5 rounded-xl text-sm sm:text-base transition shrink-0 cursor-pointer"
+          >
+            Buscar
+          </button>
+        </form>
+
+        <div
+          id="searchResultsDropdown"
+          class="hidden absolute left-0 right-0 mt-2 bg-[#090c10] border border-emerald-500/35 rounded-2xl shadow-[0_18px_40px_rgba(0,0,0,0.8)] overflow-hidden z-40 max-h-[68vh] overflow-y-auto"
+        ></div>
+      </div>
     </div>
-    <div class="searchbox">
-      <form id="searchForm" class="searchrow" autocomplete="off">
-        <input id="searchInput" type="search" placeholder="Escribe artista o canción…" aria-label="Buscar canción o artista" autocomplete="off">
-        <button id="clearBtn" class="hidden" type="button" aria-label="Limpiar búsqueda">✕</button>
-        <button class="primary" type="submit">Buscar</button>
-      </form>
-      <div id="dropdown" class="dropdown hidden" role="listbox" aria-label="Resultados de búsqueda"></div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 pb-28">
+    <div id="statusBanner" class="hidden mb-6 bg-[#090c10] border border-emerald-500/30 rounded-2xl p-4 flex items-center gap-3 text-sm text-gray-200 shadow-lg">
+      <svg id="statusSpinner" class="w-5 h-5 text-emerald-400 animate-spin shrink-0" viewBox="0 0 24 24" fill="none">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+      </svg>
+      <span id="statusText">Buscando canciones similares...</span>
     </div>
-    <nav class="tabs" aria-label="Secciones">
-      <button type="button" data-tab="results" aria-selected="true">Similares</button>
-      <button type="button" data-tab="favs" aria-selected="false">♥ Favoritas</button>
-      <button type="button" data-tab="history" aria-selected="false">Historial</button>
-    </nav>
+
+    <div id="emptyState" class="hidden pro-card rounded-2xl p-6 text-center text-gray-300">
+      <p id="emptyStateText" class="text-sm sm:text-base"></p>
+    </div>
+
+    <section id="seedSection" class="hidden mb-8">
+      <div class="pro-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+        <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#0e1319] shrink-0 border border-emerald-500/35">
+          <img id="seedCover" src="" alt="" class="w-full h-full object-cover" />
+          <button
+            id="seedPlayBtn"
+            type="button"
+            aria-label="Reproducir vista previa de 20 segundos"
+            class="absolute inset-0 bg-black/45 hover:bg-black/30 flex items-center justify-center transition cursor-pointer"
+          >
+            <span class="w-11 h-11 rounded-full bg-emerald-500 text-[#040507] border border-emerald-200/50 flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.4)]">
+              <svg id="seedPlayIcon" class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"></path>
+              </svg>
+              <svg id="seedPauseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Canción base</span>
+          </div>
+          <h2 id="seedTitle" class="text-lg sm:text-2xl font-bold text-white truncate"></h2>
+          <p id="seedArtist" class="text-sm sm:text-base text-gray-300 truncate"></p>
+          <p id="seedAlbum" class="text-xs text-gray-400 truncate mt-0.5"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recommendationsSection" class="hidden">
+      <div class="flex items-center justify-between mb-4">
+        <div class="inline-flex items-center gap-2.5 bg-[#090c10] border border-emerald-500/30 px-3.5 py-2 rounded-xl">
+          <h3 class="text-sm sm:text-base font-semibold text-white">Canciones similares</h3>
+          <span id="recCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">0</span>
+        </div>
+      </div>
+
+      <div id="recommendationsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <div id="loadMoreWrap" class="mt-6 flex justify-center hidden">
+        <button
+          id="loadMoreBtn"
+          type="button"
+          class="bg-[#090c10] hover:bg-[#0e141a] text-emerald-300 font-semibold border border-emerald-500/35 hover:border-emerald-400 px-6 py-3 rounded-xl text-sm transition cursor-pointer"
+        >
+          Mostrar más
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="miniPlayer" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-[#05070a]/95 backdrop-blur-md border-t border-emerald-500/35 shadow-[0_-10px_30px_rgba(0,0,0,0.85)]">
+    <div class="h-1 w-full bg-[#111820] cursor-pointer" id="playerProgressTrack">
+      <div id="playerProgressFill" class="h-full bg-emerald-400 w-0 transition-[width] duration-100"></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img id="playerCover" src="" alt="" class="w-11 h-11 rounded-lg object-cover bg-[#0e1319] border border-emerald-500/30 shrink-0" />
+        <div class="min-w-0">
+          <p id="playerTitle" class="text-sm font-semibold text-white truncate"></p>
+          <p id="playerArtist" class="text-xs text-gray-400 truncate"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="playerTimer" class="text-xs font-mono text-emerald-300/90 tabular-nums">0:00 / 0:20</span>
+        <button
+          id="playerToggleBtn"
+          type="button"
+          aria-label="Reproducir o pausar"
+          class="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#040507] border border-emerald-200/40 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg id="playerPlayIcon" class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z"></path>
+          </svg>
+          <svg id="playerPauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
-</header>
-<main class="wrap">
-  <div id="status" class="status hidden" role="status" aria-live="polite"></div>
-  <section id="seedSection" class="hidden"></section>
-  <section id="controlsSection" class="card hidden" aria-label="Ajustes de recomendación">
-    <div class="controls">
-      <label>Similitud
-        <select id="optSimilarity"><option value="strict">Muy parecidas</option><option value="balanced" selected>Equilibrado</option><option value="explore">Explorar vecinos</option></select></label>
-      <label>Energía
-        <select id="optEnergy"><option value="-0.18">Más tranquila</option><option value="0" selected>Como la base</option><option value="0.18">Más intensa</option></select></label>
-      <label>Mood
-        <select id="optMood"><option value="-0.2">Más melancólico</option><option value="0" selected>Como la base</option><option value="0.2">Más alegre</option></select></label>
-      <label>Descubrimiento
-        <select id="optDiscovery"><option value="0.15">Hits conocidos</option><option value="0.5" selected>Mezcla</option><option value="0.9">Descubrir joyas</option></select></label>
-      <label class="check"><input type="checkbox" id="optExcludeArtist"> Excluir mismo artista</label>
-      <label class="check"><input type="checkbox" id="optOnlyPreview"> Solo con preview</label>
-    </div>
-    <p class="small">Los ajustes vuelven a ordenar y filtrar de verdad; la similitud estricta sube el piso de parecido y explorar admite escenas vecinas.</p>
-  </section>
-  <section id="resultsSection" class="hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="font-size:20px">Canciones similares <span id="recCount" class="chip">0</span></h2>
-      <div><button type="button" id="copyListBtn">Copiar lista</button> <button type="button" id="shareListBtn">Compartir</button></div>
-    </div>
-    <div id="results" class="grid"></div>
-    <p style="text-align:center"><button type="button" id="moreBtn" class="hidden">Mostrar más</button></p>
-  </section>
-  <section id="favsSection" class="hidden"><h2 style="font-size:20px">♥ Favoritas</h2><div id="favs" class="grid"></div></section>
-  <section id="historySection" class="hidden"><h2 style="font-size:20px">Historial</h2><div id="history" class="grid"></div></section>
-</main>
-<div id="player" class="player hidden">
-  <div class="progress"><div id="progressFill"></div></div>
-  <div class="wrap">
-    <img id="playerCover" class="cover" alt="">
-    <div class="grow"><div id="playerTitle" class="title"></div><div id="playerArtist" class="sub"></div></div>
-    <span id="playerTimer" class="small">0:00</span>
-    <button id="playerToggle" class="play" type="button" aria-label="Reproducir o pausar preview"></button>
-  </div>
-</div>
-<script src="js/engine.js"></script>
-<script src="js/app.js"></script>
+
+  <script>
+    (() => {
+      const PREVIEW_MAX_SECONDS = 20;
+      const PAGE_SIZE = 30;
+
+/* Motor interno de recomendación centrado en la CANCIÓN (interfaz v6 intacta).
+   Fuentes sin clave: iTunes Search vía JSONP (catálogo, género por track,
+   portada, preview; JSONP porque iTunes NO manda CORS y fetch muere en el
+   visor sandboxed con origen nulo — así lo hacía la v6 de Miguel),
+   ReccoBeats vía fetch (audio-features + recomendación; refleja Origin) y
+   Deezer JSONP como refuerzo opcional.
+   El artista NUNCA define el género: solo es desempate débil. */
+(function (root) {
+  'use strict';
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/&/g, ' y ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function baseTitle(t) {
+    return norm(String(t || '').replace(/\((feat|ft|with)[^)]*\)/gi, ' ')
+      .replace(/\[[^\]]*\]/g, ' ').replace(/\b(feat|ft)\b.*$/i, ' ')
+      .replace(/\b(remastered|remaster|original mix|radio edit|extended mix|extended version|mix cut|single version)\b/gi, ' '));
+  }
+  function splitArtists(a) {
+    /* No partir "W&W" ni nombres con & corto: solo separadores reales. */
+    var out = [];
+    String(a || '').split(/\s*,\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s+x\s+/i).forEach(function (part) {
+      var bits = part.split(/\s*&\s*/);
+      var use = (bits.length > 1 && bits.every(function (b) { return b.trim().length > 2; })) ? bits : [part];
+      use.forEach(function (b) { if (b.trim()) out.push(b.trim()); });
+    });
+    return out;
+  }
+  function mainArtist(a) { return norm(splitArtists(a)[0] || a); }
+  function trackKey(t) { return baseTitle(t.title) + '|' + mainArtist(t.artist); }
+  function isVersion(t) {
+    return /\b(remix|live|en vivo|acoustic|acustic|sped up|slowed|karaoke|instrumental version|cover|tribute|lullaby|8d|reverb)\b/i.test(t.title || '');
+  }
+
+  /* Escenas: centroide sonoro + tempo típico + consultas de catálogo.
+     Las consultas son de ESCENA (no del artista base) para traer variedad. */
+  var SCENES = {
+    reggaeton: { label: 'Reggaetón / dembow', tempo: [82, 102], f: { energy: .72, danceability: .78, valence: .55, acousticness: .12, speechiness: .12, instrumentalness: .02 },
+      genres: ['urbano latino', 'reggaeton', 'latino'], words: ['perreo', 'dembow', 'reggaeton', 'sandungueo', 'bellakeo'],
+      queries: ['reggaeton dembow', 'perreo reggaeton', 'urbano latino reggaeton', 'dembow dominicano'],
+      neighbors: ['moombahton', 'latin_pop', 'trap_latino'] },
+    moombahton: { label: 'Moombahton / latino electrónico', tempo: [104, 116], f: { energy: .78, danceability: .76, valence: .6, acousticness: .08, speechiness: .08, instrumentalness: .05 },
+      genres: ['dance', 'electronica', 'urbano latino'], words: ['moombahton', 'baila conmigo'],
+      queries: ['dillon francis moombahton', 'major lazer moombahton', 'diplo moombahton latin', 'moombahton latin edm'],
+      neighbors: ['reggaeton', 'latin_pop', 'house'] },
+    trap: { label: 'Trap / bass electrónico', tempo: [68, 78, 98, 112, 136, 156], f: { energy: .84, danceability: .64, valence: .36, acousticness: .03, speechiness: .07, instrumentalness: .16 },
+      genres: ['dance', 'electronica', 'hip hop'], words: ['trap', 'twerk', 'bass'],
+      queries: ['rl grime trap', 'flosstradamus trap', 'yellow claw trap', 'trap edm festival'],
+      neighbors: ['dubstep', 'hardstyle', 'trap_latino'] },
+    dubstep: { label: 'Dubstep / melodic bass', tempo: [138, 152], f: { energy: .9, danceability: .54, valence: .34, acousticness: .04, speechiness: .05, instrumentalness: .3 },
+      genres: ['dance', 'electronica'], words: ['dubstep', 'riddim', 'melodic bass'],
+      queries: ['dubstep melodic bass', 'illenium melodic dubstep', 'excision dubstep', 'riddim dubstep'],
+      neighbors: ['trap', 'hardstyle'] },
+    hardstyle: { label: 'Hardstyle / hard dance', tempo: [148, 162], f: { energy: .96, danceability: .52, valence: .32, acousticness: .02, speechiness: .05, instrumentalness: .34 },
+      genres: ['dance', 'electronica'], words: ['hardstyle', 'hard dance', 'rawstyle'],
+      queries: ['hardstyle', 'headhunterz hardstyle', 'hard dance festival', 'rawstyle hardstyle'],
+      neighbors: ['dubstep', 'big_room', 'trap'] },
+    big_room: { label: 'Big room / festival house', tempo: [124, 134], f: { energy: .9, danceability: .64, valence: .42, acousticness: .03, speechiness: .05, instrumentalness: .42 },
+      genres: ['dance', 'electronica'], words: ['big room', 'mainstage', 'festival'],
+      queries: ['big room festival house', 'blasterjaxx hardwell big room', 'dimitri vegas like mike festival', 'w&w dvbbs big room'],
+      neighbors: ['progressive_house', 'hardstyle', 'house'] },
+    progressive_house: { label: 'Progressive / melodic house', tempo: [122, 130], f: { energy: .78, danceability: .66, valence: .58, acousticness: .08, speechiness: .05, instrumentalness: .2 },
+      genres: ['dance', 'electronica'], words: ['progressive house', 'melodic house'],
+      queries: ['progressive house festival', 'melodic house edm', 'dubvision progressive house', 'martin garrix progressive'],
+      neighbors: ['big_room', 'house', 'pop_dance'] },
+    house: { label: 'House / deep / tech house', tempo: [118, 128], f: { energy: .84, danceability: .76, valence: .52, acousticness: .08, speechiness: .06, instrumentalness: .36 },
+      genres: ['dance', 'electronica', 'house'], words: ['house', 'tech house', 'deep house'],
+      queries: ['fisher tech house', 'meduza house', 'dom dolla house', 'deep house dance'],
+      neighbors: ['progressive_house', 'moombahton', 'pop_dance'] },
+    phonk: { label: 'Phonk / drift', tempo: [120, 158], f: { energy: .86, danceability: .73, valence: .34, acousticness: .04, speechiness: .13, instrumentalness: .28 },
+      genres: ['dance', 'hip hop'], words: ['phonk', 'drift'],
+      queries: ['kordhell phonk', 'dvrst phonk drift', 'phonk house drift', 'memphis phonk'],
+      neighbors: ['trap', 'trap_latino'] },
+    trap_latino: { label: 'Trap latino / urbano oscuro', tempo: [65, 80, 130, 160], f: { energy: .68, danceability: .72, valence: .3, acousticness: .1, speechiness: .18, instrumentalness: .02 },
+      genres: ['urbano latino', 'hip hop', 'trap'], words: ['trap latino', 'maleanteo'],
+      queries: ['trap latino', 'urbano trap latino', 'anuel trap', 'eladio carrion trap'],
+      neighbors: ['reggaeton', 'trap', 'rap'] },
+    rap: { label: 'Hip-hop / rap', tempo: [80, 100], f: { energy: .68, danceability: .74, valence: .45, acousticness: .12, speechiness: .22, instrumentalness: .02 },
+      genres: ['hip hop', 'rap'], words: ['rap', 'hip hop'],
+      queries: ['hip hop rap', 'rap en espanol', 'boom bap rap', 'rap mexicano'],
+      neighbors: ['trap_latino', 'rnb', 'reggaeton'] },
+    latin_pop: { label: 'Pop latino / urbano pop', tempo: [88, 112], f: { energy: .7, danceability: .74, valence: .66, acousticness: .18, speechiness: .08, instrumentalness: .01 },
+      genres: ['pop latino', 'pop en espanol', 'latino', 'urbano latino'], words: ['pop latino'],
+      queries: ['pop latino', 'urbano pop latino', 'pop en espanol bailable', 'latin pop hits'],
+      neighbors: ['reggaeton', 'pop_dance', 'moombahton'] },
+    pop_dance: { label: 'Pop / dance pop', tempo: [100, 128], f: { energy: .74, danceability: .7, valence: .6, acousticness: .1, speechiness: .06, instrumentalness: .01 },
+      genres: ['pop', 'dance', 'r&b'], words: ['dance pop', 'synthpop'],
+      queries: ['dance pop hits', 'synthpop pop', 'pop bailable', 'electropop'],
+      neighbors: ['latin_pop', 'progressive_house', 'rnb'] },
+    rnb: { label: 'R&B / soul', tempo: [75, 105], f: { energy: .58, danceability: .68, valence: .5, acousticness: .2, speechiness: .09, instrumentalness: .01 },
+      genres: ['r&b', 'soul'], words: ['r&b', 'soul'],
+      queries: ['r&b soul', 'rnb en espanol', 'soul moderno', 'r&b lento'],
+      neighbors: ['pop_dance', 'rap', 'balada'] },
+    balada: { label: 'Balada / acústica romántica', tempo: [65, 95], f: { energy: .42, danceability: .5, valence: .42, acousticness: .55, speechiness: .05, instrumentalness: .01 },
+      genres: ['balada', 'pop en espanol', 'cantautor', 'romantica'], words: ['balada', 'acustico', 'romantica'],
+      queries: ['balada romantica en espanol', 'balada pop acustica', 'cantautor balada', 'romanticas en espanol'],
+      neighbors: ['latin_pop', 'rock', 'rnb'] },
+    rock: { label: 'Rock / alternativo', tempo: [95, 145], f: { energy: .78, danceability: .55, valence: .5, acousticness: .25, speechiness: .05, instrumentalness: .03 },
+      genres: ['rock', 'alternativa', 'indie'], words: ['rock', 'alternativo'],
+      queries: ['rock en espanol', 'rock alternativo', 'indie rock', 'rock clasico'],
+      neighbors: ['metal', 'balada', 'pop_dance'] },
+    metal: { label: 'Metal / pesado', tempo: [110, 170], f: { energy: .95, danceability: .45, valence: .3, acousticness: .05, speechiness: .07, instrumentalness: .08 },
+      genres: ['metal', 'hard rock', 'rock'], words: ['metal', 'metalcore'],
+      queries: ['heavy metal', 'metalcore', 'nu metal', 'metal en espanol'],
+      neighbors: ['rock', 'dubstep'] },
+    regional: { label: 'Regional mexicano / corridos', tempo: [95, 160], f: { energy: .72, danceability: .66, valence: .68, acousticness: .45, speechiness: .06, instrumentalness: .01 },
+      genres: ['musica mexicana', 'regional', 'corridos', 'banda', 'norteno'], words: ['corrido', 'banda', 'norteno', 'regional'],
+      queries: ['corridos tumbados', 'regional mexicano', 'corridos belicos', 'banda nortena'],
+      neighbors: ['latin_pop', 'balada', 'cumbia'] },
+    cumbia: { label: 'Cumbia / tropical', tempo: [88, 108], f: { energy: .7, danceability: .8, valence: .72, acousticness: .3, speechiness: .06, instrumentalness: .05 },
+      genres: ['cumbia', 'salsa y tropical', 'tropical'], words: ['cumbia', 'salsa', 'bachata'],
+      queries: ['cumbia rebajada', 'cumbia sonidera', 'cumbia mexicana', 'salsa bachata tropical'],
+      neighbors: ['regional', 'latin_pop', 'reggaeton'] },
+    jazz: { label: 'Jazz / bossa / instrumental', tempo: [80, 140], f: { energy: .5, danceability: .55, valence: .6, acousticness: .6, speechiness: .04, instrumentalness: .55 },
+      genres: ['jazz', 'bossa'], words: ['jazz', 'bossa', 'swing'],
+      queries: ['jazz instrumental', 'bossa nova', 'jazz latino', 'smooth jazz'],
+      neighbors: ['balada', 'rnb'] }
+  };
+  var FEATS = ['energy', 'danceability', 'valence', 'acousticness', 'speechiness', 'instrumentalness'];
+
+  /* Mundos (familias): el candado general. Energía/BPM parecidos NUNCA
+     cruzan de mundo: big room no recomienda metal, regional no recomienda
+     dubstep, cumbia no recomienda trap, etc., en ningún modo estricto. */
+  var SCENE_FAMILY = { reggaeton: 'latin_urban', moombahton: 'electronic', trap: 'electronic',
+    dubstep: 'electronic', hardstyle: 'electronic', big_room: 'electronic',
+    progressive_house: 'electronic', house: 'electronic', phonk: 'phonk',
+    trap_latino: 'latin_urban', rap: 'hiphop', latin_pop: 'latin_pop', pop_dance: 'pop',
+    rnb: 'pop', balada: 'pop', rock: 'guitar', metal: 'guitar', regional: 'regional',
+    cumbia: 'tropical', jazz: 'jazz' };
+  var FAMILY_COMPAT = {
+    electronic: ['electronic', 'phonk', 'pop', 'latin_urban', 'hiphop'],
+    phonk: ['phonk', 'electronic', 'hiphop'],
+    latin_urban: ['latin_urban', 'latin_pop', 'electronic', 'hiphop', 'tropical'],
+    hiphop: ['hiphop', 'latin_urban', 'electronic', 'phonk', 'pop'],
+    latin_pop: ['latin_pop', 'latin_urban', 'pop', 'tropical', 'regional'],
+    pop: ['pop', 'latin_pop', 'electronic', 'guitar', 'jazz'],
+    guitar: ['guitar', 'pop'],
+    regional: ['regional', 'tropical', 'latin_pop'],
+    tropical: ['tropical', 'regional', 'latin_pop', 'latin_urban'],
+    jazz: ['jazz', 'pop']
+  };
+  function familyCompat(a, b) {
+    if (!a || !b) return true;
+    return (FAMILY_COMPAT[a] || []).indexOf(b) >= 0;
+  }
+  /* Género de catálogo (iTunes ES/EN) -> mundo. Orden importa. */
+  function genreFamily(genre) {
+    var g = ' ' + norm(genre || '') + ' ';
+    if (!g.trim()) return null;
+    if (/musica mexicana|regional mexican|corridos|banda|norteno|mariachi|ranchera|sinaloense|grupera/.test(g)) return 'regional';
+    if (/cumbia|salsa|bachata|merengue|tropical|vallenato/.test(g)) return 'tropical';
+    if (/urbano latino|reggaeton|dembow/.test(g)) return 'latin_urban';
+    if (/pop latino|latin pop/.test(g)) return 'latin_pop';
+    if (/\bmetal\b|hard rock|punk|grunge/.test(g)) return 'guitar';
+    if (/\brock\b|alternativ|indie/.test(g)) return 'guitar';
+    if (/hip hop|\brap\b/.test(g)) return 'hiphop';
+    if (/\bfunk\b/.test(g)) return 'hiphop';
+    if (/\bdance\b|electronica|electronic|\bedm\b|\bhouse\b|techno|trance|dubstep|drum and bass/.test(g)) return 'electronic';
+    if (/r&b|\bsoul\b/.test(g)) return 'pop';
+    if (/\bjazz\b|bossa|blues/.test(g)) return 'jazz';
+    if (/balada|cantautor|romantica/.test(g)) return 'pop';
+    if (/\blatin\b|latino/.test(g)) return 'latin_pop';
+    if (/\bpop\b/.test(g)) return 'pop';
+    if (/country|folk/.test(g)) return 'guitar';
+    if (/clasica|classical/.test(g)) return 'jazz';
+    return null;
+  }
+  /* Peso del género por escena: "Dance" es big room/house, no phonk;
+     "Hip-Hop/Rap" es phonk/rap, no big room. Sin esto, una big room
+     oscura e instrumental se clasificaba phonk (fallo real 2026-12-15). */
+  var GENRE_WEIGHTS = {
+    reggaeton: { 'urbano latino': 26, reggaeton: 26, latino: 10, latin: 8 },
+    moombahton: { dance: 16, electronica: 14, electronic: 14, 'urbano latino': 12 },
+    trap: { dance: 14, electronica: 14, electronic: 14, 'hip hop': 12 },
+    dubstep: { dance: 20, electronica: 20, electronic: 20 },
+    hardstyle: { dance: 20, electronica: 20, electronic: 20 },
+    big_room: { dance: 24, electronica: 22, electronic: 22, house: 12 },
+    progressive_house: { dance: 22, electronica: 20, electronic: 20, house: 16 },
+    house: { house: 26, dance: 24, electronica: 16, electronic: 16 },
+    phonk: { 'hip hop': 22, funk: 18, dance: 4, electronic: 6, electronica: 6 },
+    trap_latino: { 'urbano latino': 22, 'hip hop': 14, trap: 18 },
+    rap: { 'hip hop': 26, rap: 24 },
+    latin_pop: { 'pop latino': 24, latino: 14, latin: 14, 'urbano latino': 10 },
+    pop_dance: { pop: 20, dance: 14 },
+    rnb: { 'r&b': 24, soul: 22 },
+    balada: { balada: 24, cantautor: 20, romantica: 20, pop: 16 },
+    rock: { rock: 24, alternativa: 18, alternative: 18, indie: 14 },
+    metal: { metal: 28, 'hard rock': 20, rock: 6 },
+    regional: { 'musica mexicana': 26, 'regional mexican': 26, corridos: 22, banda: 20, norteno: 20 },
+    cumbia: { cumbia: 26, tropical: 20, salsa: 18 },
+    jazz: { jazz: 26, bossa: 20 }
+  };
+  function genreWeight(sceneKey, genre) {
+    var g = norm(genre || ''), table = GENRE_WEIGHTS[sceneKey] || {}, best = 0;
+    Object.keys(table).forEach(function (k) {
+      if (g && g.indexOf(norm(k)) >= 0) best = Math.max(best, table[k]);
+    });
+    return best;
+  }
+
+  function tempoVariants(tempo) {
+    /* Medio/doble tiempo solo donde es real (trap/reggaetón lentos):
+       un metal a 140 no es "el doble" de nada ni una big room a 128
+       equivale a 64. */
+    var v = [tempo];
+    if (tempo < 92) v.push(tempo * 2);
+    if (tempo > 118) v.push(tempo / 2);
+    return v;
+  }
+  function tempoFit(tempo, ranges) {
+    if (!tempo) return 0.5;
+    var best = 0;
+    for (var i = 0; i < ranges.length; i += 2) {
+      var lo = ranges[i], hi = ranges[i + 1];
+      tempoVariants(tempo).forEach(function (t) {
+        if (t >= lo && t <= hi) best = Math.max(best, 1);
+        else {
+          var d = t < lo ? lo - t : t - hi;
+          best = Math.max(best, clamp(1 - d / 16, 0, 1));
+        }
+      });
+    }
+    return best;
+  }
+  /* Pesos: baile/instrumental/acústica/vocal separan mundos; la energía
+     sola no (metal y big room comparten energía alta). */
+  var FEAT_W = { energy: .7, danceability: 1.35, valence: .8, acousticness: 1.25, speechiness: 1.1, instrumentalness: 1.4 };
+  function featureDist(a, b) {
+    if (!a || !b) return null;
+    var sum = 0, wsum = 0;
+    FEATS.forEach(function (k) {
+      if (typeof a[k] === 'number' && typeof b[k] === 'number') {
+        sum += FEAT_W[k] * Math.pow(a[k] - b[k], 2); wsum += FEAT_W[k];
+      }
+    });
+    return wsum ? Math.sqrt(sum / wsum) : null;
+  }
+  function tempoDist(a, b) {
+    if (!a || !b) return null;
+    var d = Math.abs(a - b);
+    tempoVariants(a).forEach(function (t) { d = Math.min(d, Math.abs(t - b)); });
+    tempoVariants(b).forEach(function (t) { d = Math.min(d, Math.abs(a - t)); });
+    return clamp(1 - d / 45, 0, 1);
+  }
+
+  /* Clasifica LA CANCIÓN: features del track + género del track + palabras del
+     título/álbum. El nombre del artista NO entra en la clasificación. */
+  function classify(track, features) {
+    var gFam = genreFamily(track.genre);
+    var text = ' ' + norm(track.title + ' ' + (track.album || '')) + ' ';
+    var hasSignal = !!features || !!gFam;
+    var scored = Object.keys(SCENES).map(function (key) {
+      var s = SCENES[key], score = 0, why = [];
+      if (features) {
+        var d = featureDist(features, s.f);
+        score += (1 - clamp(d / 0.45, 0, 1)) * 42;
+        var tf = tempoFit(features.tempo, s.tempo);
+        score += tf * 26;
+        /* Energía extrema no es pop/balada aunque el resto se parezca. */
+        var eDiff = Math.abs(features.energy - s.f.energy);
+        if (eDiff > 0.24) score -= (eDiff - 0.24) * 70;
+        if (!gFam && features.energy > 0.9 && features.acousticness < 0.1 &&
+            ['pop_dance', 'latin_pop', 'balada', 'rnb'].indexOf(key) >= 0) score -= 22;
+        /* Jazz/balada/regional sin acústica ni género que lo respalde: no. */
+        if (features.acousticness < 0.15 && ['jazz', 'balada', 'regional'].indexOf(key) >= 0 &&
+            genreWeight(key, track.genre) < 14) score -= 26;
+        if (tf > 0.92) why.push('pulso ~' + Math.round(features.tempo) + ' BPM típico de ' + s.label.toLowerCase());
+      }
+      var gw = genreWeight(key, track.genre);
+      if (gw) { score += gw; why.push('género del track: ' + track.genre); }
+      else if (gFam && familyCompat(SCENE_FAMILY[key], gFam)) score += 5;
+      /* Candado de mundo al clasificar: género Dance jamás clasifica
+         metal/rock/regional aunque la energía coincida, y viceversa. */
+      if (gFam && !familyCompat(SCENE_FAMILY[key], gFam)) score -= 42;
+      var wordScore = 0;
+      s.words.forEach(function (w) {
+        if (text.indexOf(' ' + norm(w)) >= 0 || text.indexOf(norm(w) + ' ') >= 0) {
+          wordScore += 13; why.push('señal en el título/álbum: «' + w + '»');
+          if (/phonk|dubstep|hardstyle|reggaeton|dembow|perreo|cumbia|corrido|metal|moombahton|big room|house|jazz|bossa|balada|trap latino/.test(norm(w))) hasSignal = true;
+        }
+      });
+      score += Math.min(wordScore, 16);
+      return { key: key, label: s.label, score: score, why: why };
+    }).sort(function (a, b) { return b.score - a.score; });
+    var top = scored[0], second = scored[1];
+    if (!hasSignal || top.score <= 0) {
+      /* Sin género, sin features y sin señales: NO inventar escena
+         (antes caía a la primera de la lista: reggaetón). */
+      return { scene: 'unknown', label: 'Mundo por confirmar', confidence: 'baja', why: [],
+        margin: 0, alternatives: [], neighbors: [] };
+    }
+    var margin = top.score - second.score;
+    var confidence = !features ? (margin >= 18 ? 'media' : 'baja') : (margin >= 14 ? 'alta' : 'media');
+    return { scene: top.key, label: top.label, confidence: confidence, why: top.why, margin: margin,
+      alternatives: scored.slice(1, 4).map(function (x) { return { key: x.key, label: x.label, score: Math.round(x.score) }; }),
+      neighbors: SCENES[top.key].neighbors || [] };
+  }
+
+  function moodLabel(f) {
+    if (!f) return 'sin datos de audio';
+    if (f.valence >= 0.65 && f.energy >= 0.65) return 'fiesta / arriba';
+    if (f.valence >= 0.6) return 'alegre';
+    if (f.valence <= 0.35 && f.energy >= 0.75) return 'oscuro e intenso';
+    if (f.valence <= 0.35) return 'melancólico';
+    if (f.energy >= 0.8) return 'intenso';
+    if (f.energy <= 0.45) return 'tranquilo';
+    return 'equilibrado';
+  }
+
+  /* ---------- APIs (sin claves) ---------- */
+  var cache = {};
+  function fetchJson(url, timeoutMs) {
+    if (cache[url]) return Promise.resolve(cache[url]);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 9000) : null;
+    var req = fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) { cache[url] = j; return j; });
+    /* Timeout duro aunque no haya AbortController (visor viejo). */
+    return Promise.race([req, new Promise(function (_, rej) {
+      setTimeout(function () { rej(new Error('tiempo de espera agotado')); }, timeoutMs || 9000);
+    })]);
+  }
+  /* JSONP genérico: carga un <script> con callback, no depende de CORS.
+     Es el mecanismo que la v6 usaba para el autocompletado en vivo. */
+  var jsonpSeq = 0;
+  function jsonp(url, timeoutMs) {
+    if (typeof document === 'undefined' || !document.body) return Promise.reject(new Error('sin DOM'));
+    if (cache[url]) return Promise.resolve(cache[url]);
+    return new Promise(function (resolve, reject) {
+      var cb = '__radarCb_' + Date.now() + '_' + (++jsonpSeq);
+      var script = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { finish(new Error('tiempo de espera agotado')); }, timeoutMs || 7000);
+      function finish(err, v) { if (done) return; done = true; clearTimeout(timer);
+        try { delete root[cb]; } catch (e) { root[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err); else { cache[url] = v; resolve(v); } }
+      root[cb] = function (d) { finish(null, d); };
+      script.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'callback=' + encodeURIComponent(cb);
+      script.onerror = function () { finish(new Error('no cargó el catálogo')); };
+      document.body.appendChild(script);
+    });
+  }
+
+  /* Transporte EXACTO de la v6 de Miguel (el que sí le funcionaba en su
+     visor): callback __radarJsonp_<ts>_<seq>, sufijo output=jsonp&callback=,
+     script en document.body, timeout 5500, error/timeout resuelven null.
+     OJO verificado 2026-12-15: ese sufijo es válido en Deezer, pero iTunes
+     lo rechaza con 400 "Invalid value(s) for key(s): [output]"; o sea la
+     pata iTunes de la v6 nunca respondió y quien traía las canciones al
+     escribir era Deezer en paralelo. Por eso este transporte exacto se usa
+     para Deezer, e iTunes va con callback sin output. */
+  var jsonpSeqV6 = 0;
+  function fetchJsonpV6(url, timeoutMs) {
+    return new Promise(function (resolve) {
+      var cbName = '__radarJsonp_' + Date.now() + '_' + (++jsonpSeqV6);
+      var script = document.createElement('script');
+      var sep = url.indexOf('?') >= 0 ? '&' : '?';
+      var settled = false;
+      var timer = null;
+      function cleanup() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { delete root[cbName]; } catch (e) { root[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      timer = setTimeout(function () { cleanup(); resolve(null); }, timeoutMs || 6000);
+      root[cbName] = function (data) { cleanup(); resolve(data || null); };
+      script.src = url + sep + 'output=jsonp&callback=' + encodeURIComponent(cbName);
+      script.onerror = function () { cleanup(); resolve(null); };
+      document.body.appendChild(script);
+    });
+  }
+  function itunesRaw(term, limit) {
+    /* Misma URL que la v6 (sin country); callback sin output=jsonp,
+       porque iTunes rechaza output con 400 (verificado). */
+    var url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(term) +
+      '&media=music&entity=song&limit=' + (limit || 25);
+    return jsonp(url, 5500).then(function (j) {
+      if (!j || !Array.isArray(j.results)) throw new Error('respuesta rara');
+      return j.results.map(fromItunes);
+    });
+  }
+  function itunes(term, limit) {
+    return itunesRaw(term, limit).catch(function () { return []; });
+  }
+  function fromItunes(r) {
+    return { uid: 'it_' + r.trackId, title: r.trackName || '', artist: r.artistName || '',
+      album: r.collectionName || '', genre: r.primaryGenreName || '',
+      year: r.releaseDate ? +String(r.releaseDate).slice(0, 4) : null,
+      duration: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 1000) : null,
+      cover: r.artworkUrl100 ? String(r.artworkUrl100).replace('100x100bb', '300x300bb') : '',
+      preview: r.previewUrl || '', explicit: r.trackExplicitness === 'explicit', source: 'iTunes' };
+  }
+  function reccoSearch(title, artist) {
+    var url = 'https://api.reccobeats.com/v1/track/search?searchText=' + encodeURIComponent(baseTitle(title) || title) +
+      '&artist=' + encodeURIComponent(splitArtists(artist)[0] || artist || '') + '&size=5';
+    return fetchJson(url).then(function (j) { return j.content || []; }).catch(function () { return []; });
+  }
+  function reccoFeatures(id) {
+    return fetchJson('https://api.reccobeats.com/v1/track/' + id + '/audio-features')
+      .catch(function () { return null; });
+  }
+  function reccoRecommend(seedId, size) {
+    return fetchJson('https://api.reccobeats.com/v1/track/recommendation?seeds=' + seedId + '&size=' + (size || 40))
+      .then(function (j) { return (j.content || []).map(function (c) {
+        return { uid: 'rc_' + c.id, reccoId: c.id, title: c.trackTitle || '',
+          artist: (c.artists || []).map(function (a) { return a.name; }).join(', '),
+          album: '', genre: '', year: null, duration: c.durationMs ? Math.round(c.durationMs / 1000) : null,
+          cover: '', preview: '', popularity: (typeof c.popularity === 'number' ? c.popularity : null), source: 'ReccoBeats' };
+      }); }).catch(function () { return []; });
+  }
+  /* Deezer vía JSONP (refuerzo opcional: si Akamai lo bloquea, se ignora). */
+  function deezerJsonp(path, params) {
+    /* URL y transporte tal cual la v6: api.deezer.com + URLSearchParams
+       (espacios como +) + fetchJsonpV6 con output=jsonp&callback=. */
+    var qs = (typeof URLSearchParams !== 'undefined')
+      ? new URLSearchParams(params || {}).toString()
+      : Object.keys(params || {}).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetchJsonpV6('https://api.deezer.com' + path + '?' + qs, 5500)
+      .then(function (d) { return d && !d.error ? d : null; });
+  }
+  /* ReccoBeats por fetch: verificado con Origin: null, refleja CORS
+     (access-control-allow-origin: null) y responde 200. Tercera pata. */
+  function reccoCatalog(query) {
+    var url = 'https://api.reccobeats.com/v1/track/search?searchText=' +
+      encodeURIComponent(query) + '&size=15';
+    return fetchJson(url, 5000).then(function (j) {
+      return (j.content || []).map(function (c) {
+        return { uid: 'rc_' + c.id, reccoId: c.id, title: c.trackTitle || '',
+          artist: (c.artists || []).map(function (a) { return a.name; }).join(', '),
+          album: '', genre: '', year: null,
+          duration: c.durationMs ? Math.round(c.durationMs / 1000) : null,
+          cover: '', preview: '',
+          popularity: (typeof c.popularity === 'number' ? c.popularity : null),
+          source: 'ReccoBeats' };
+      });
+    });
+  }
+  function fromDeezer(r) {
+    return { uid: 'dz_' + r.id, deezerId: r.id, title: r.title || '',
+      artist: (r.artist && r.artist.name) || '', album: (r.album && r.album.title) || '',
+      genre: '', year: null, duration: r.duration || null,
+      cover: (r.album && (r.album.cover_medium || r.album.cover_big)) || '',
+      preview: r.preview || '', popularity: r.rank ? Math.round(r.rank / 10000) : null, source: 'Deezer' };
+  }
+
+  function matchRecco(track, list) {
+    var bt = baseTitle(track.title), ma = mainArtist(track.artist), best = null, bestScore = -1;
+    (list || []).forEach(function (c) {
+      var s = 0;
+      if (baseTitle(c.trackTitle) === bt) s += 50;
+      else if (baseTitle(c.trackTitle).indexOf(bt) >= 0 || bt.indexOf(baseTitle(c.trackTitle)) >= 0) s += 25;
+      var names = (c.artists || []).map(function (a) { return norm(a.name); });
+      if (names.indexOf(ma) >= 0) s += 40;
+      else if (names.some(function (n) { return n && ma && (n.indexOf(ma) >= 0 || ma.indexOf(n) >= 0); })) s += 32;
+      if (track.duration && c.durationMs && Math.abs(track.duration - c.durationMs / 1000) <= 4) s += 10;
+      s += (c.popularity || 0) / 20;
+      if (s > bestScore) { bestScore = s; best = c; }
+    });
+    return bestScore >= 60 ? best : null;
+  }
+
+  /* Perfil de la canción base */
+  function profileSeed(track) {
+    /* Semilla de Deezer/ReccoBeats llega sin género: completarlo de iTunes
+       ANTES de clasificar, o el mundo se adivina mal. */
+    var pre = (!track.genre || !track.cover) ? enrichWithItunes(track) : Promise.resolve(track);
+    return pre.then(function () {
+      return reccoSearch(track.title, track.artist);
+    }).then(function (list) {
+      var m = matchRecco(track, list);
+      if (!m) {
+        return fetchJson('https://api.reccobeats.com/v1/track/search?searchText=' +
+          encodeURIComponent(baseTitle(track.title)) + '&size=8')
+          .then(function (j) { return matchRecco(track, j.content || []); })
+          .catch(function () { return null; });
+      }
+      return m;
+    }).then(function (m) {
+      if (!m) return { track: track, features: null, reccoId: null, popularity: null };
+      return reccoFeatures(m.id).then(function (f) {
+        return { track: track, features: f, reccoId: m.id, popularity: m.popularity };
+      });
+    }).then(function (p) {
+      p.classification = classify(track, p.features);
+      p.mood = moodLabel(p.features);
+      return p;
+    });
+  }
+
+  /* Puntuación de un candidato contra el perfil (0-100) + razones */
+  function scoreCandidate(cand, profile, opts) {
+    opts = opts || {};
+    var seed = profile.track, f = profile.features, cf = cand.features;
+    var scene = SCENES[profile.classification.scene];
+    var score = 0, reasons = [], parts = 0;
+    if (f && cf) {
+      var d = featureDist(f, cf);
+      score += (1 - clamp(d / 0.42, 0, 1)) * 44; parts += 44;
+      var td = tempoDist(f.tempo, cf.tempo);
+      if (td !== null) { score += td * 16; parts += 16;
+        if (td > 0.82) reasons.push('pulso parecido: ~' + Math.round(cf.tempo) + ' BPM vs ' + Math.round(f.tempo)); }
+      if (Math.abs(f.energy - cf.energy) <= 0.14) reasons.push('energía parecida');
+      if (Math.abs(f.valence - cf.valence) <= 0.16) reasons.push('mismo mood (' + moodLabel(cf) + ')');
+      if (Math.abs(f.danceability - cf.danceability) <= 0.14 && f.danceability > 0.6) reasons.push('igual de bailable');
+      if (f.acousticness > 0.4 && cf.acousticness > 0.35) reasons.push('también acústica');
+      if (f.instrumentalness > 0.4 && cf.instrumentalness > 0.35) reasons.push('también instrumental');
+      if (typeof f.key === 'number' && f.key === cf.key && f.mode === cf.mode) { score += 3; reasons.push('misma tonalidad'); }
+      parts += 3;
+    }
+    var candScene = cand.classification ? cand.classification.scene : null;
+    var seedFam = SCENE_FAMILY[profile.classification.scene];
+    var candFam = SCENE_FAMILY[candScene];
+    var candGenreFam = genreFamily(cand.genre);
+    var worldClash = (candFam && seedFam && !familyCompat(seedFam, candFam)) ||
+      (candGenreFam && seedFam && !familyCompat(seedFam, candGenreFam));
+    if (candScene === profile.classification.scene) { score += 24; reasons.unshift('mismo mundo: ' + scene.label.toLowerCase()); }
+    else if (profile.classification.neighbors.indexOf(candScene) >= 0) { score += 13; reasons.unshift('escena vecina: ' + (SCENES[candScene] || {}).label); }
+    else if (candScene && candScene !== 'unknown') { score -= 18; }
+    parts += 24;
+    if (cand.genre && seed.genre && norm(cand.genre) === norm(seed.genre)) { score += 6; reasons.push('mismo género de catálogo (' + cand.genre + ')'); }
+    else if (genreWeight(profile.classification.scene, cand.genre) >= 14) { score += 5; reasons.push('género afín (' + cand.genre + ')'); }
+    parts += 6;
+    /* Choque de mundo: castigo duro y techo de %, la energía no lo salva. */
+    if (worldClash) score -= 48;
+    if (cand.year && seed.year && Math.abs(cand.year - seed.year) <= 4) { score += 4; reasons.push('misma época (' + cand.year + ')'); }
+    parts += 4;
+    /* Mismo artista: alguna está bien, pero sin bono; mismo álbum
+       penaliza para descubrir otros artistas, no repetir el disco. */
+    if (cand.album && seed.album && norm(cand.album) === norm(seed.album)) score -= 7;
+    /* Popularidad según control: descubrimiento vs hits */
+    var pop = (typeof cand.popularity === 'number') ? cand.popularity : 45;
+    var disc = (typeof opts.discovery === 'number') ? opts.discovery : 0.5; /* 0 hits, 1 descubrimiento */
+    score += ((1 - disc) * (pop / 100) + disc * (1 - Math.abs(pop - 42) / 58)) * 6;
+    parts += 6;
+    if (opts.energyShift && cf) score -= Math.abs((f ? f.energy : 0.7) + opts.energyShift - cf.energy) * 14;
+    if (opts.moodShift && cf) score -= Math.abs((f ? f.valence : 0.5) + opts.moodShift - cf.valence) * 12;
+    if (isVersion(cand) && !isVersion(seed)) score -= 9;
+    if (/^(big room house|big room festival|drift phonk|phonk drift|moombahton|reggaeton|dembow|house music|dubstep|hardstyle|trap music|festival)$/.test(baseTitle(cand.title))) score -= 10;
+    var pct = clamp(Math.round(score / Math.max(parts, 1) * 100), 1, 99);
+    if (!f || !cf) pct = Math.min(pct, 64); /* sin audio-features no se presume precisión */
+    if (worldClash) pct = Math.min(pct, 32);
+    return { score: score, pct: pct, reasons: reasons.slice(0, 4), worldClash: !!worldClash };
+  }
+
+  /* Re-ranking MMR: variadas pero dentro del perfil */
+  function diversify(scored, opts) {
+    opts = opts || {};
+    var lambda = opts.similarity === 'strict' ? 0.88 : opts.similarity === 'explore' ? 0.62 : 0.76;
+    var maxPerArtist = 2, out = [], counts = {}, pool = scored.slice();
+    while (pool.length && out.length < (opts.limit || 30)) {
+      var bestIdx = -1, bestVal = -Infinity;
+      for (var i = 0; i < pool.length; i++) {
+        var c = pool[i], a = mainArtist(c.artist);
+        if ((counts[a] || 0) >= maxPerArtist) continue;
+        if (out.length && mainArtist(out[out.length - 1].artist) === a) continue;
+        var redundancy = 0;
+        out.forEach(function (o) {
+          if (mainArtist(o.artist) === a) redundancy = Math.max(redundancy, 0.55);
+          if (o.album && c.album && norm(o.album) === norm(c.album)) redundancy = Math.max(redundancy, 0.75);
+          if (baseTitle(o.title) === baseTitle(c.title)) redundancy = Math.max(redundancy, 0.8);
+          if (o.classification && c.classification && o.classification.scene === c.classification.scene) redundancy = Math.max(redundancy, 0.28);
+          if (o.features && c.features) {
+            var d = featureDist(o.features, c.features);
+            if (d !== null) redundancy = Math.max(redundancy, clamp(1 - d / 0.3, 0, 1) * 0.5);
+          }
+        });
+        var val = lambda * (c._score / 100) - (1 - lambda) * redundancy;
+        if (val > bestVal) { bestVal = val; bestIdx = i; }
+      }
+      if (bestIdx < 0) break;
+      var chosen = pool.splice(bestIdx, 1)[0];
+      counts[mainArtist(chosen.artist)] = (counts[mainArtist(chosen.artist)] || 0) + 1;
+      out.push(chosen);
+    }
+    return out;
+  }
+
+  function applyMatch(track, m) {
+    track.cover = track.cover || m.cover; track.preview = track.preview || m.preview;
+    track.genre = track.genre || m.genre; track.album = track.album || m.album;
+    track.year = track.year || m.year; track.duration = track.duration || m.duration;
+  }
+  function enrichWithItunes(track) {
+    if (track.cover && track.preview && track.genre) return Promise.resolve(track);
+    return itunes(track.artist + ' ' + baseTitle(track.title), 6).then(function (list) {
+      /* Match estricto: jamás copiar el género de otra canción. */
+      var m = null, bt = baseTitle(track.title), ma = mainArtist(track.artist);
+      list.forEach(function (c) {
+        if (m) return;
+        var cb = baseTitle(c.title), ca = mainArtist(c.artist);
+        var titleOk = cb === bt || cb.indexOf(bt) >= 0 || bt.indexOf(cb) >= 0;
+        var artistOk = ca === ma || norm(c.artist).indexOf(ma) >= 0 || ma.indexOf(ca) >= 0;
+        if (titleOk && artistOk) m = c;
+      });
+      if (!m) {
+        return itunes(baseTitle(track.title), 10).then(function (list2) {
+          list2.forEach(function (c) {
+            if (m) return;
+            var ca2 = mainArtist(c.artist);
+            if (baseTitle(c.title) === bt && (ca2 === ma || norm(c.artist).indexOf(ma) >= 0) &&
+                (!track.duration || !c.duration || Math.abs(track.duration - c.duration) <= 6)) m = c;
+          });
+          if (m) applyMatch(track, m);
+          return track;
+        });
+      }
+      if (m) {
+        track.genre = track.genre || m.genre; track.album = track.album || m.album;
+        track.year = track.year || m.year; track.duration = track.duration || m.duration;
+      }
+      return track;
+    });
+  }
+  function enrichFeatures(track) {
+    if (track.features || track._featTried) return Promise.resolve(track);
+    track._featTried = true;
+    var p = track.reccoId ? Promise.resolve(track.reccoId)
+      : reccoSearch(track.title, track.artist).then(function (list) {
+          var m = matchRecco(track, list);
+          if (m) { track.reccoId = m.id; if (track.popularity == null) track.popularity = m.popularity; }
+          return track.reccoId;
+        });
+    return p.then(function (id) {
+      if (!id) return track;
+      return reccoFeatures(id).then(function (f) { track.features = f; return track; });
+    });
+  }
+  function inBatches(items, size, fn) {
+    var out = [], i = 0;
+    function next() {
+      if (i >= items.length) return Promise.resolve(out);
+      var slice = items.slice(i, i + size); i += size;
+      return Promise.all(slice.map(fn)).then(function (r) { out = out.concat(r); return next(); });
+    }
+    return next();
+  }
+
+  /* Candado general de mundo según modo. En "muy parecidas" solo entra
+     la misma escena o vecina compatible, con género que no contradiga;
+     sin género conocido no se cuela por energía sola. Si faltan afines,
+     se devuelven menos resultados: nunca se rellena con otro género. */
+  function passesGate(cand, profile, similarity) {
+    var seedScene = profile.classification.scene;
+    if (seedScene === 'unknown') return true;
+    var seedFam = SCENE_FAMILY[seedScene];
+    var candScene = cand.classification ? cand.classification.scene : 'unknown';
+    var candFam = SCENE_FAMILY[candScene];
+    var gFam = genreFamily(cand.genre);
+    var isNeighbor = profile.classification.neighbors.indexOf(candScene) >= 0;
+    var genreClash = gFam && !familyCompat(seedFam, gFam);
+    var sceneClash = candFam && !familyCompat(seedFam, candFam);
+    if (similarity === 'strict') {
+      if (genreClash || sceneClash) return false;
+      if (candScene !== seedScene && !isNeighbor) return false;
+      if (cand.genre && genreWeight(seedScene, cand.genre) < 6 && genreWeight(candScene, cand.genre) < 14) return false;
+      if (!cand.genre) {
+        /* Sin género: solo si la escena medida es la misma con margen
+           claro y hay audio-features que lo respalden. */
+        if (!(candScene === seedScene && cand.features &&
+              cand.classification && cand.classification.margin >= 16)) return false;
+      }
+      return true;
+    }
+    if (similarity === 'explore') {
+      if ((genreClash || sceneClash) && !isNeighbor) return false;
+      return candScene === seedScene || isNeighbor || familyCompat(seedFam, candFam);
+    }
+    /* Equilibrado */
+    if (genreClash || sceneClash) return false;
+    return candScene === seedScene || isNeighbor || (candFam && candFam === seedFam);
+  }
+
+  /* Flujo completo: perfil -> candidatos de varias semillas -> score -> MMR */
+  function recommend(seedTrack, opts, onProgress) {
+    opts = opts || {};
+    var progress = onProgress || function () {};
+    progress('Analizando la canción base…');
+    return profileSeed(seedTrack).then(function (profile) {
+      var sceneKey = profile.classification.scene;
+      var scene = SCENES[sceneKey] || null;
+      progress(scene ? 'Buscando en el mundo de ' + scene.label.toLowerCase() + '…'
+                     : 'Buscando canciones afines…');
+      var jobs = [];
+      if (profile.reccoId) jobs.push(reccoRecommend(profile.reccoId, 50));
+      if (scene) {
+        scene.queries.forEach(function (q) { jobs.push(itunes(q, 25)); });
+        profile.classification.neighbors.slice(0, 2).forEach(function (n) {
+          if (SCENES[n]) jobs.push(itunes(SCENES[n].queries[0], 18));
+        });
+        var collabs = splitArtists(seedTrack.artist).slice(1);
+        collabs.slice(0, 2).forEach(function (c) { jobs.push(itunes(c + ' ' + scene.queries[0].split(' ')[0], 15)); });
+        jobs.push(deezerJsonp('/search', { q: scene.queries[0], limit: 25 }).then(function (d) {
+          return d && d.data ? d.data.map(fromDeezer) : [];
+        }));
+      } else {
+        /* Mundo desconocido: solo recomendación por semilla + catálogo del
+           artista, sin inventar escena ni consultas de otro género. */
+        jobs.push(itunes(seedTrack.artist, 20));
+      }
+      return Promise.all(jobs).then(function (pools) {
+        var seen = {}, pool = [];
+        seen[trackKey(seedTrack)] = true;
+        pools.forEach(function (list) { (list || []).forEach(function (t) {
+          var k = trackKey(t);
+          if (!t.title || seen[k]) return;
+          if (baseTitle(t.title) === baseTitle(seedTrack.title)) return;
+          seen[k] = true; pool.push(t);
+        }); });
+        progress('Midiendo ' + pool.length + ' candidatas contra la canción…');
+        var seedFam = SCENE_FAMILY[sceneKey];
+        pool.forEach(function (t) { t.classification = classify(t, null); });
+        pool.sort(function (a, b) {
+          function rank(t) {
+            var s = 0, gFam = genreFamily(t.genre);
+            if (t.classification.scene === sceneKey) s += 30;
+            else if (profile.classification.neighbors.indexOf(t.classification.scene) >= 0) s += 14;
+            else if (SCENE_FAMILY[t.classification.scene] === seedFam) s += 6;
+            if (gFam && seedFam && !familyCompat(seedFam, gFam)) s -= 60;
+            if (genreWeight(sceneKey, t.genre) >= 14) s += 12;
+            if (t.genre) s += 5;
+            if (t.reccoId) s += 16;
+            if (typeof t.popularity === 'number') s += Math.min(8, t.popularity / 12);
+            if (t.preview) s += 4;
+            if (isVersion(t)) s -= 8;
+            return s;
+          }
+          return rank(b) - rank(a);
+        });
+        function measure(list) {
+          return inBatches(list, 24, enrichFeatures).then(function () {
+            /* Género ANTES de clasificar/puntuar: las candidatas de
+               ReccoBeats llegan sin género y así se colaba el metal. */
+            list.forEach(function (t) { t.classification = classify(t, t.features || null); });
+            var needGenre = list.filter(function (t) { return !t.genre && (t.classification.scene === sceneKey || profile.classification.neighbors.indexOf(t.classification.scene) >= 0); });
+            return inBatches(needGenre, 24, enrichWithItunes);
+          }).then(function () {
+            list.forEach(function (t) { t.classification = classify(t, t.features || null); });
+            return list;
+          });
+        }
+        function scoreAll(list) {
+          return list.filter(function (t) {
+            if (opts.excludeSameArtist && mainArtist(t.artist) === mainArtist(seedTrack.artist)) return false;
+            return passesGate(t, profile, opts.similarity);
+          }).map(function (t) {
+            var sc = scoreCandidate(t, profile, opts);
+            t.pct = sc.pct; t._score = sc.pct - (t.features ? 0 : 18); t.reasons = sc.reasons;
+            return t;
+          }).sort(function (a, b) { return b._score - a._score; });
+        }
+        var first = pool.slice(0, 36);
+        pool.slice(36).forEach(function (t) {
+          if (first.length < 40 && t.reccoId) first.push(t);
+        });
+        var rest = pool.filter(function (t) { return first.indexOf(t) < 0; }).slice(0, 36);
+        return measure(first).then(function () {
+          var scored = scoreAll(first);
+          /* Si el candado deja pocas, medir más candidatas afines en vez
+             de rellenar con otro mundo. */
+          if (scored.length < (opts.limit || 36) && rest.length) {
+            return measure(rest).then(function () { return scoreAll(first.concat(rest)); });
+          }
+          return scored;
+        }).then(function (scored) {
+          var floor = opts.similarity === 'strict' ? 58 : opts.similarity === 'explore' ? 30 : 42;
+          var filtered = scored.filter(function (t) { return t.pct >= floor; });
+          if (filtered.length < 10) filtered = scored.slice(0, Math.max(10, filtered.length));
+          var ranked = diversify(filtered, { similarity: opts.similarity, limit: opts.limit || 36 });
+          progress('Completando portadas y previews…');
+          return inBatches(ranked, 12, enrichWithItunes).then(function () {
+            if (opts.onlyPreview) ranked = ranked.filter(function (t) { return t.preview; });
+            return { profile: profile, results: ranked, poolSize: pool.length };
+          });
+        });
+      });
+    });
+  }
+
+  function mergeCatalog(pools, query) {
+    var seen = {}, out = [], q = norm(query);
+    pools.forEach(function (list) { (list || []).forEach(function (t) {
+      var k = trackKey(t);
+      if (seen[k]) {
+        var prev = seen[k];
+        prev.preview = prev.preview || t.preview; prev.cover = prev.cover || t.cover;
+        prev.genre = prev.genre || t.genre; return;
+      }
+      seen[k] = t; out.push(t);
+    }); });
+    out.sort(function (a, b) {
+      function sc(t) {
+        var hay = norm(t.artist + ' ' + t.title), v = 0;
+        if (hay.indexOf(q) >= 0) v += 40;
+        q.split(' ').forEach(function (w) { if (w.length > 2 && hay.indexOf(w) >= 0) v += 8; });
+        if (t.preview) v += 4; if (isVersion(t)) v -= 22;
+        if (/originally performed|karaoke|tribute|backing|lullaby|8 bit|office|cover band/i.test(t.title + ' ' + t.artist)) v -= 40;
+        if (q.indexOf(mainArtist(t.artist)) >= 0 && mainArtist(t.artist).length > 3) v += 30;
+        return v;
+      }
+      return sc(b) - sc(a);
+    });
+    return out.slice(0, 18);
+  }
+  /* Buscador/autocompletado en CARRERA paralela, como la v6 (que lanzaba
+     Deezer e iTunes a la vez con Promise.all), no en serie como la v8
+     (iTunes 7s -> fetch 7s -> Deezer: si el primer transporte moría en el
+     visor, el usuario esperaba ~18s y recibía "revisa tu conexión").
+     Gana el primer transporte que devuelva canciones; si todos fallan,
+     el error lleva código corto por transporte para diagnóstico. */
+  function searchCatalog(query) {
+    var legs = [
+      { tag: 'DZ', run: function () {
+          return deezerJsonp('/search', { q: query, limit: 25 }).then(function (d) {
+            if (!d) throw new Error('sin respuesta');
+            return (d.data || []).map(fromDeezer);
+          }); } },
+      { tag: 'IT', run: function () { return itunesRaw(query, 15); } },
+      { tag: 'RC', run: function () { return reccoCatalog(query); } }
+    ];
+    return new Promise(function (resolve, reject) {
+      var pending = legs.length, codes = [], done = false;
+      legs.forEach(function (leg) {
+        var settled = false;
+        function fail(why) {
+          if (settled) return; settled = true;
+          codes.push(leg.tag + ':' + why);
+          if (--pending === 0 && !done) {
+            var err = new Error('sin respuesta del catálogo');
+            err.code = codes.join(' ');
+            reject(err);
+          }
+        }
+        try {
+          leg.run().then(function (list) {
+            if (settled) return;
+            if (list && list.length) {
+              settled = true;
+              if (!done) { done = true; resolve(mergeCatalog([list], query)); }
+            } else fail('vacío');
+          }, function (e) { fail(e && e.message ? String(e.message).slice(0, 24) : 'error'); });
+        } catch (e) { fail('error'); }
+      });
+    });
+  }
+
+  var api = { norm: norm, baseTitle: baseTitle, mainArtist: mainArtist, trackKey: trackKey,
+    SCENES: SCENES, classify: classify, moodLabel: moodLabel, profileSeed: profileSeed,
+    scoreCandidate: scoreCandidate, diversify: diversify, recommend: recommend,
+    searchCatalog: searchCatalog, itunes: itunes, _cache: cache, _jsonp: jsonp,
+    _genreFamily: genreFamily, _sceneFamily: SCENE_FAMILY, _familyCompat: familyCompat, _passesGate: passesGate,
+    _enrichFeatures: enrichFeatures, _enrichWithItunes: enrichWithItunes, _inBatches: inBatches };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.RadarEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+      const state = {
+        seedTrack: null,
+        sceneProfile: null,
+        candidatePool: [],
+        shownTrackIds: new Set(),
+        currentTrack: null,
+        isPlaying: false,
+        searchResults: [],
+        searchTimer: null,
+        searchRequestId: 0,
+        recRequestId: 0,
+        playAttemptId: 0,
+        expandPage: 0,
+        isExpandingMore: false,
+        seedPickCounts: new Map(),
+        currentSeedPickCount: 1,
+        sessionSpin: 0,
+        lastShownUidsBySeed: new Map(),
+        previewCache: new Map()
+      };
+
+      const audio = new Audio();
+      audio.preload = 'metadata';
+
+      const els = {
+        searchForm: document.getElementById('searchForm'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        searchResultsDropdown: document.getElementById('searchResultsDropdown'),
+        statusBanner: document.getElementById('statusBanner'),
+        statusSpinner: document.getElementById('statusSpinner'),
+        statusText: document.getElementById('statusText'),
+        emptyState: document.getElementById('emptyState'),
+        emptyStateText: document.getElementById('emptyStateText'),
+        seedSection: document.getElementById('seedSection'),
+        seedCover: document.getElementById('seedCover'),
+        seedTitle: document.getElementById('seedTitle'),
+        seedArtist: document.getElementById('seedArtist'),
+        seedAlbum: document.getElementById('seedAlbum'),
+        seedPlayBtn: document.getElementById('seedPlayBtn'),
+        seedPlayIcon: document.getElementById('seedPlayIcon'),
+        seedPauseIcon: document.getElementById('seedPauseIcon'),
+        recommendationsSection: document.getElementById('recommendationsSection'),
+        recCountBadge: document.getElementById('recCountBadge'),
+        recommendationsList: document.getElementById('recommendationsList'),
+        loadMoreWrap: document.getElementById('loadMoreWrap'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        miniPlayer: document.getElementById('miniPlayer'),
+        playerProgressTrack: document.getElementById('playerProgressTrack'),
+        playerProgressFill: document.getElementById('playerProgressFill'),
+        playerCover: document.getElementById('playerCover'),
+        playerTitle: document.getElementById('playerTitle'),
+        playerArtist: document.getElementById('playerArtist'),
+        playerTimer: document.getElementById('playerTimer'),
+        playerToggleBtn: document.getElementById('playerToggleBtn'),
+        playerPlayIcon: document.getElementById('playerPlayIcon'),
+        playerPauseIcon: document.getElementById('playerPauseIcon')
+      };
+
+      let noticeTimeout = null;
+
+      function showNotice(msg, spinning = false, autoHideMs = 0) {
+        if (!els.statusBanner || !els.statusText) return;
+        clearTimeout(noticeTimeout);
+        els.statusText.textContent = msg;
+        if (els.statusSpinner) els.statusSpinner.classList.toggle('hidden', !spinning);
+        els.statusBanner.classList.remove('hidden');
+        if (autoHideMs > 0) {
+          noticeTimeout = setTimeout(() => hideNotice(), autoHideMs);
+        }
+      }
+
+      function hideNotice() {
+        clearTimeout(noticeTimeout);
+        if (els.statusBanner) els.statusBanner.classList.add('hidden');
+      }
+
+      function escapeHtml(str = '') {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str = '') {
+        return String(str)
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function hashString(str = '') {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function deterministicOrderScore(seedStr, itemStr) {
+        const combined = `${seedStr}|${itemStr}`;
+        return (hashString(combined) % 10000) / 10000;
+      }
+
+      function formatSec(sec = 0) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+      }
+
+      let jsonpSeq = 0;
+
+      function fetchJsonp(url, timeoutMs = 6000) {
+        return new Promise((resolve) => {
+          const cbName = `__radarJsonp_${Date.now()}_${++jsonpSeq}`;
+          const script = document.createElement('script');
+          const sep = url.includes('?') ? '&' : '?';
+          let settled = false;
+
+          const cleanup = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+
+          const timer = setTimeout(() => {
+            cleanup();
+            resolve(null);
+          }, timeoutMs);
+
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data || null);
+          };
+
+          script.src = `${url}${sep}output=jsonp&callback=${encodeURIComponent(cbName)}`;
+          script.onerror = () => {
+            cleanup();
+            resolve(null);
+          };
+          document.body.appendChild(script);
+        });
+      }
+
+      async function dzRequest(path = '/search', params = {}) {
+        const query = new URLSearchParams(params);
+        const cleanPath = path.startsWith('/') ? path : `/${path}`;
+        const url = `https://api.deezer.com${cleanPath}?${query.toString()}`;
+        const jsonpRes = await fetchJsonp(url, 5500);
+        if (jsonpRes && !jsonpRes.error) return jsonpRes;
+
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) return null;
+          return await resp.json();
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function itunesSearch(term, limit = 20) {
+        const q = encodeURIComponent(String(term || '').trim());
+        if (!q) return null;
+        const url = `https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=${limit}`;
+        const jsonpRes = await fetchJsonp(url, 5500);
+        if (jsonpRes && Array.isArray(jsonpRes.results)) return jsonpRes;
+
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) return null;
+          return await resp.json();
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function normalizeDeezerTrack(raw, priorityBoost = 0, sourceTag = 'dz') {
+        if (!raw || !raw.title) return null;
+        const artistObj = raw.artist || {};
+        const albumObj = raw.album || {};
+        const id = raw.id || hashString(`${raw.title}_${artistObj.name || ''}`);
+        const cover =
+          albumObj.cover_medium ||
+          albumObj.cover_big ||
+          albumObj.cover ||
+          artistObj.picture_medium ||
+          artistObj.picture ||
+          '';
+
+        return {
+          uid: `dz_${id}`,
+          id,
+          title: String(raw.title).trim(),
+          artist: String(artistObj.name || 'Artista desconocido').trim(),
+          artistId: artistObj.id ? Number(artistObj.id) : null,
+          album: String(albumObj.title || '').trim(),
+          albumId: albumObj.id ? Number(albumObj.id) : null,
+          cover,
+          preview: raw.preview ? String(raw.preview) : '',
+          rank: Number(raw.rank || 0),
+          genre: '',
+          duration: raw.duration ? Number(raw.duration) : null,
+          year: null,
+          popularity: raw.rank ? Math.round(Number(raw.rank) / 10000) : null,
+          priorityBoost,
+          sourceTag
+        };
+      }
+
+      function normalizeItunesTrack(raw, priorityBoost = 0, sourceTag = 'it') {
+        if (!raw || !raw.trackName) return null;
+        const id = raw.trackId || hashString(`${raw.trackName}_${raw.artistName || ''}`);
+        const cover = raw.artworkUrl100
+          ? String(raw.artworkUrl100).replace('100x100bb', '300x300bb')
+          : '';
+
+        return {
+          uid: `it_${id}`,
+          id,
+          title: String(raw.trackName).trim(),
+          artist: String(raw.artistName || 'Artista desconocido').trim(),
+          artistId: raw.artistId ? Number(raw.artistId) : null,
+          album: String(raw.collectionName || '').trim(),
+          albumId: raw.collectionId ? Number(raw.collectionId) : null,
+          cover,
+          preview: raw.previewUrl ? String(raw.previewUrl) : '',
+          rank: 150000,
+          genre: String(raw.primaryGenreName || '').trim(),
+          duration: raw.trackTimeMillis ? Math.round(Number(raw.trackTimeMillis) / 1000) : null,
+          year: raw.releaseDate ? Number(String(raw.releaseDate).slice(0, 4)) : null,
+          popularity: null,
+          priorityBoost,
+          sourceTag
+        };
+      }
+
+      async function resolveFreshPreviewUrl(track, forceRefresh = false) {
+        if (!track) return '';
+        const cacheKey = String(track.uid || `${track.artist}_${track.title}`);
+        if (!forceRefresh && state.previewCache.has(cacheKey)) {
+          return state.previewCache.get(cacheKey);
+        }
+
+        if (!forceRefresh && track.preview) {
+          state.previewCache.set(cacheKey, track.preview);
+          return track.preview;
+        }
+
+        if (String(track.uid).startsWith('dz_') && track.id) {
+          const dzTrack = await dzRequest(`/track/${track.id}`);
+          if (dzTrack && dzTrack.preview) {
+            track.preview = dzTrack.preview;
+            state.previewCache.set(cacheKey, dzTrack.preview);
+            return dzTrack.preview;
+          }
+        }
+
+        const q = normalizeText(`${track.artist} ${track.title}`);
+        const [dzRes, itRes] = await Promise.all([
+          dzRequest('/search', { q, limit: 5 }),
+          itunesSearch(q, 5)
+        ]);
+
+        const dzHits = Array.isArray(dzRes?.data) ? dzRes.data : [];
+        for (const h of dzHits) {
+          if (h && h.preview) {
+            track.preview = h.preview;
+            if (!track.cover && h.album?.cover_medium) track.cover = h.album.cover_medium;
+            state.previewCache.set(cacheKey, h.preview);
+            return h.preview;
+          }
+        }
+
+        const itHits = Array.isArray(itRes?.results) ? itRes.results : [];
+        for (const h of itHits) {
+          if (h && h.previewUrl) {
+            track.preview = h.previewUrl;
+            if (!track.cover && h.artworkUrl100) {
+              track.cover = String(h.artworkUrl100).replace('100x100bb', '300x300bb');
+            }
+            state.previewCache.set(cacheKey, h.previewUrl);
+            return h.previewUrl;
+          }
+        }
+
+        return track.preview || '';
+      }
+
+      async function searchTracksFlexible(rawQuery) {
+        const trimmed = String(rawQuery || '').trim();
+        if (!trimmed) return [];
+        const normQuery = normalizeText(trimmed);
+
+        const [dzMain, itMain] = await Promise.all([
+          dzRequest('/search', { q: trimmed, limit: 25 }),
+          itunesSearch(trimmed, 15)
+        ]);
+
+        const map = new Map();
+        const addCandidate = (t, score) => {
+          if (!t || !t.title) return;
+          const key = `${normalizeText(t.title)}__${normalizeText(t.artist)}`;
+          const prev = map.get(key);
+          if (!prev || score > prev.score) {
+            map.set(key, { track: t, score });
+          }
+        };
+
+        const dzList = Array.isArray(dzMain?.data) ? dzMain.data : [];
+        dzList.forEach((raw, idx) => {
+          const norm = normalizeDeezerTrack(raw, 40 - idx, 'search_dz');
+          if (!norm) return;
+          const hay = normalizeText(`${norm.artist} ${norm.title} ${norm.album}`);
+          let sc = 50 - idx;
+          if (hay.includes(normQuery)) sc += 35;
+          if (normalizeText(norm.title) === normQuery || normalizeText(norm.artist) === normQuery) sc += 25;
+          if (norm.preview) sc += 8;
+          addCandidate(norm, sc);
+        });
+
+        const itList = Array.isArray(itMain?.results) ? itMain.results : [];
+        itList.forEach((raw, idx) => {
+          const norm = normalizeItunesTrack(raw, 30 - idx, 'search_it');
+          if (!norm) return;
+          const hay = normalizeText(`${norm.artist} ${norm.title} ${norm.album}`);
+          let sc = 36 - idx;
+          if (hay.includes(normQuery)) sc += 25;
+          if (norm.preview) sc += 6;
+          addCandidate(norm, sc);
+        });
+
+        return Array.from(map.values())
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 18)
+          .map((x) => x.track);
+      }
+
+      function hideDropdown() {
+        if (els.searchResultsDropdown) {
+          els.searchResultsDropdown.classList.add('hidden');
+          els.searchResultsDropdown.innerHTML = '';
+        }
+      }
+
+      function renderDropdown(tracks, queryText = '') {
+        hideNotice();
+        if (!els.searchResultsDropdown) return;
+        const qClean = String(queryText || '').trim();
+        if (!qClean) {
+          hideDropdown();
+          return;
+        }
+
+        if (!Array.isArray(tracks) || tracks.length === 0) {
+          els.searchResultsDropdown.innerHTML = `
+            <div class="p-4 text-sm text-gray-400 text-center">
+              No se encontraron canciones para "${escapeHtml(qClean)}".
+            </div>
+          `;
+          els.searchResultsDropdown.classList.remove('hidden');
+          return;
+        }
+
+        const curUid = state.currentTrack ? state.currentTrack.uid : null;
+        els.searchResultsDropdown.innerHTML = tracks.map((t, idx) => {
+          const isPlayingThis = state.isPlaying && curUid === t.uid;
+          return `
+            <div
+              data-result-index="${idx}"
+              class="flex items-center gap-3 px-3.5 py-2.5 hover:bg-[#101720] border-b border-emerald-500/10 last:border-b-0 cursor-pointer transition"
+            >
+              <img
+                src="${escapeHtml(t.cover)}"
+                alt=""
+                class="w-11 h-11 rounded-lg object-cover bg-[#0e1319] border border-emerald-500/25 shrink-0"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-semibold text-white truncate">${escapeHtml(t.title)}</p>
+                <p class="text-xs text-gray-400 truncate">${escapeHtml(t.artist)}${t.album ? ` · ${escapeHtml(t.album)}` : ''}</p>
+              </div>
+              <button
+                type="button"
+                data-preview-index="${idx}"
+                aria-label="Escuchar vista previa"
+                class="w-9 h-9 rounded-full border ${isPlayingThis ? 'bg-emerald-500 text-[#040507] border-emerald-200/50' : 'bg-[#0e1319] hover:bg-[#15202a] text-emerald-400 border-emerald-500/35'} flex items-center justify-center shrink-0 transition cursor-pointer"
+              >
+                ${isPlayingThis
+                  ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>'
+                  : '<svg class="w-3.5 h-3.5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg>'
+                }
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        els.searchResultsDropdown.classList.remove('hidden');
+      }
+
+      async function handleLiveSearch(rawVal) {
+        const q = String(rawVal || '').trim();
+        els.clearSearchBtn.classList.toggle('hidden', q.length === 0);
+        if (q.length < 2) {
+          state.searchResults = [];
+          hideDropdown();
+          return;
+        }
+        const reqId = ++state.searchRequestId;
+        els.searchResultsDropdown.innerHTML = `
+          <div class="p-4 text-sm text-gray-300 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+            </svg>
+            <span>Buscando canción "${escapeHtml(q)}"...</span>
+          </div>
+        `;
+        els.searchResultsDropdown.classList.remove('hidden');
+        showNotice(`Buscando canción "${q}"...`, true);
+        const tracks = await searchTracksFlexible(q);
+        if (reqId !== state.searchRequestId) return;
+        state.searchResults = tracks;
+        renderDropdown(tracks, q);
+      }
+
+
+      /* ===== Solo lógica interna de recomendaciones =====
+         La interfaz, textos, clases y controles son los de la v6.
+         La canción seleccionada manda: su género/mundo y audio-features
+         definen las similares; el artista no clasifica ni arrastra su
+         género típico. Sin Last.fm ni clave incrustada. */
+      function toEngineTrack(track) {
+        return {
+          uid: track.uid, title: track.title, artist: track.artist,
+          album: track.album || '', cover: track.cover || '',
+          preview: track.preview || '', genre: track.genre || '',
+          duration: track.duration || null, year: track.year || null,
+          popularity: typeof track.popularity === 'number' ? track.popularity : null,
+          deezerId: String(track.uid || '').startsWith('dz_') ? track.id : null
+        };
+      }
+
+      function fromEngineTrack(track) {
+        return {
+          uid: track.uid,
+          id: track.deezerId || track.reccoId || track.uid,
+          title: track.title,
+          artist: track.artist,
+          artistId: null,
+          album: track.album || '',
+          albumId: null,
+          cover: track.cover || '',
+          preview: track.preview || '',
+          rank: typeof track.popularity === 'number' ? track.popularity * 10000 : 0,
+          priorityBoost: track.pct || 0,
+          sourceTag: 'similares',
+          genre: track.genre || '',
+          duration: track.duration || null,
+          year: track.year || null,
+          popularity: typeof track.popularity === 'number' ? track.popularity : null,
+          classification: track.classification || null,
+          features: track.features || null,
+          reccoId: track.reccoId || null,
+          pct: track.pct || 0
+        };
+      }
+
+      async function buildRecommendationPool(seedTrack, reqId) {
+        const seed = toEngineTrack(seedTrack);
+        const out = await RadarEngine.recommend(seed, {
+          similarity: 'strict',
+          discovery: 0.55,
+          limit: 36
+        });
+        if (reqId !== state.recRequestId) return [];
+        state.sceneProfile = out.profile;
+        state._recProfile = out.profile;
+        return (out.results || []).map(fromEngineTrack);
+      }
+
+      function renderRecommendationBatch() {
+        const nextBatch = [];
+        for (const item of state.candidatePool) {
+          if (state.shownTrackIds.has(item.uid)) continue;
+          state.shownTrackIds.add(item.uid);
+          nextBatch.push(item);
+          if (nextBatch.length >= PAGE_SIZE) break;
+        }
+
+        if (nextBatch.length === 0 && state.shownTrackIds.size === 0) {
+          if (state.seedTrack && state.sceneProfile && state.expandPage === 0 && !state.isExpandingMore) {
+            fetchMoreCandidatesWave().then(() => {
+              if (state.candidatePool.length > 0) {
+                renderRecommendationBatch();
+              } else {
+                els.recommendationsSection.classList.add('hidden');
+                els.emptyStateText.textContent = 'No encontramos suficientes coincidencias verificadas para esta pista. Intenta con otra versión o canción.';
+                els.emptyState.classList.remove('hidden');
+              }
+            });
+            return;
+          }
+          els.recommendationsSection.classList.add('hidden');
+          els.emptyStateText.textContent = 'No encontramos suficientes coincidencias verificadas para esta pista. Intenta con otra versión o canción.';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.recommendationsSection.classList.remove('hidden');
+
+        const fragment = document.createDocumentFragment();
+        nextBatch.forEach((track) => {
+          const card = document.createElement('div');
+          card.dataset.trackUid = String(track.uid);
+          const isCurrent = state.currentTrack && state.currentTrack.uid === track.uid && state.isPlaying;
+          card.className = `${isCurrent ? 'pro-card pro-card-active' : 'pro-card'} rounded-2xl p-3 flex items-center gap-3`;
+
+          card.innerHTML = `
+            <img src="${escapeHtml(track.cover)}" alt="" class="w-14 h-14 rounded-xl object-cover bg-[#0e1319] border border-emerald-500/25 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-white truncate">${escapeHtml(track.title)}</p>
+              <p class="text-xs text-gray-400 truncate">${escapeHtml(track.artist)}</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Reproducir vista previa de 20 segundos"
+              class="rec-play-btn w-10 h-10 rounded-full border ${isCurrent ? 'bg-emerald-500 text-[#040507] border-emerald-200/50 shadow-[0_0_14px_rgba(16,185,129,0.35)]' : 'bg-[#0e1319] hover:bg-[#141d26] text-emerald-400 border-emerald-500/35 hover:border-emerald-400'} flex items-center justify-center shrink-0 transition cursor-pointer"
+            >
+              ${isCurrent
+                ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>'
+                : '<svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg>'
+              }
+            </button>
+          `;
+
+          card.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            togglePlayTrack(track);
+          });
+
+          fragment.appendChild(card);
+        });
+
+        els.recommendationsList.appendChild(fragment);
+        els.recCountBadge.textContent = String(state.shownTrackIds.size);
+        if (state.seedTrack) {
+          const sKey = `${normalizeText(state.seedTrack.artist)}__${normalizeText(state.seedTrack.title)}`;
+          const prevSet = state.lastShownUidsBySeed.get(sKey) || new Set();
+          nextBatch.forEach((t) => prevSet.add(t.uid));
+          state.lastShownUidsBySeed.set(sKey, prevSet);
+        }
+
+        const remaining = state.candidatePool.filter((t) => !state.shownTrackIds.has(t.uid)).length;
+        const canExpandMore = state.expandPage < 15 && Boolean(state.seedTrack);
+        els.loadMoreWrap.classList.toggle('hidden', remaining === 0 && !canExpandMore);
+      }
+
+      async function selectSeedTrack(track) {
+        if (!track) return;
+        hideDropdown();
+        els.searchInput.value = `${track.artist} - ${track.title}`;
+        els.clearSearchBtn.classList.remove('hidden');
+
+        const seedNormKey = `${normalizeText(track.artist)}__${normalizeText(track.title)}`;
+        const nextPick = (state.seedPickCounts.get(seedNormKey) || 0) + 1;
+        state.seedPickCounts.set(seedNormKey, nextPick);
+        state.currentSeedPickCount = nextPick;
+        state.sessionSpin = (state.sessionSpin || 0) + 1;
+
+        state.seedTrack = track;
+        state.candidatePool = [];
+        state.shownTrackIds = new Set();
+        state.expandPage = 0;
+        state.isExpandingMore = false;
+        els.recommendationsList.innerHTML = '';
+        els.recommendationsSection.classList.add('hidden');
+        els.emptyState.classList.add('hidden');
+
+        els.seedCover.src = track.cover || '';
+        els.seedTitle.textContent = track.title;
+        els.seedArtist.textContent = track.artist;
+        els.seedAlbum.textContent = track.album;
+        els.seedSection.classList.remove('hidden');
+
+        const reqId = ++state.recRequestId;
+        showNotice(`Buscando canciones similares a "${track.title}" de ${track.artist}...`, true);
+
+        try {
+          const pool = await buildRecommendationPool(track, reqId);
+          if (reqId !== state.recRequestId) return;
+
+          hideNotice();
+          state.candidatePool = Array.isArray(pool) ? pool : [];
+          renderRecommendationBatch();
+        } catch (_) {
+          if (reqId !== state.recRequestId) return;
+          hideNotice();
+          state.candidatePool = [];
+          renderRecommendationBatch();
+        }
+      }
+
+      function setCardVisualState(card, btn, mode) {
+        if (mode === 'playing') {
+          card.className = 'pro-card pro-card-active rounded-2xl p-3 flex items-center gap-3';
+          if (btn) {
+            btn.className = 'rec-play-btn w-10 h-10 rounded-full border bg-emerald-500 text-[#040507] border-emerald-200/50 shadow-[0_0_14px_rgba(16,185,129,0.35)] flex items-center justify-center shrink-0 transition cursor-pointer';
+            btn.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>';
+          }
+        } else if (mode === 'loading') {
+          card.className = 'pro-card pro-card-active rounded-2xl p-3 flex items-center gap-3';
+          if (btn) {
+            btn.className = 'rec-play-btn w-10 h-10 rounded-full border bg-emerald-500/25 text-emerald-300 border-emerald-400/60 flex items-center justify-center shrink-0 transition cursor-pointer';
+            btn.innerHTML = '<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path></svg>';
+          }
+        } else {
+          card.className = 'pro-card rounded-2xl p-3 flex items-center gap-3';
+          if (btn) {
+            btn.className = 'rec-play-btn w-10 h-10 rounded-full border bg-[#0e1319] hover:bg-[#141d26] text-emerald-400 border-emerald-500/35 hover:border-emerald-400 flex items-center justify-center shrink-0 transition cursor-pointer';
+            btn.innerHTML = '<svg class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg>';
+          }
+        }
+      }
+
+      function syncPlayIcons(loadingUid = null) {
+        const playing = state.isPlaying && Boolean(state.currentTrack);
+        const curUid = state.currentTrack ? state.currentTrack.uid : null;
+
+        const seedActive = playing && state.seedTrack && state.seedTrack.uid === curUid;
+        els.seedPlayIcon.classList.toggle('hidden', seedActive);
+        els.seedPauseIcon.classList.toggle('hidden', !seedActive);
+
+        els.playerPlayIcon.classList.toggle('hidden', playing);
+        els.playerPauseIcon.classList.toggle('hidden', !playing);
+
+        document.querySelectorAll('#recommendationsList [data-track-uid]').forEach((card) => {
+          const cardUid = card.dataset.trackUid;
+          const btn = card.querySelector('.rec-play-btn');
+          if (loadingUid && cardUid === loadingUid) {
+            setCardVisualState(card, btn, 'loading');
+          } else if (playing && cardUid === curUid) {
+            setCardVisualState(card, btn, 'playing');
+          } else {
+            setCardVisualState(card, btn, 'idle');
+          }
+        });
+
+        if (!els.searchResultsDropdown.classList.contains('hidden')) {
+          renderDropdown(state.searchResults, els.searchInput.value);
+        }
+      }
+
+      function stopAndResetPlayer() {
+        audio.pause();
+        state.isPlaying = false;
+        els.playerProgressFill.style.width = '0%';
+        els.playerTimer.textContent = `0:00 / 0:${PREVIEW_MAX_SECONDS}`;
+        syncPlayIcons();
+      }
+
+      async function attemptAudioPlayback(url) {
+        if (!url) return false;
+        try {
+          audio.muted = false;
+          audio.volume = 1;
+          if (!audio.paused) {
+            audio.pause();
+          }
+          audio.src = url;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            await playPromise;
+          }
+          return true;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            return new Promise((resolve) => {
+              setTimeout(() => resolve(!audio.paused && audio.readyState >= 2), 180);
+            });
+          }
+          return false;
+        }
+      }
+
+      async function togglePlayTrack(track) {
+        if (!track) return;
+
+        if (state.currentTrack && state.currentTrack.uid === track.uid) {
+          if (state.isPlaying || (!audio.paused && audio.currentTime > 0)) {
+            audio.pause();
+            state.isPlaying = false;
+            syncPlayIcons();
+            return;
+          }
+          if (audio.currentTime >= PREVIEW_MAX_SECONDS - 0.1) {
+            audio.currentTime = 0;
+          }
+          if (audio.src) {
+            try {
+              await audio.play();
+              state.isPlaying = true;
+              syncPlayIcons();
+              return;
+            } catch (_) {}
+          }
+        }
+
+        const attemptId = ++state.playAttemptId;
+        state.currentTrack = track;
+        state.isPlaying = false;
+
+        els.playerCover.src = track.cover || '';
+        els.playerTitle.textContent = track.title;
+        els.playerArtist.textContent = track.artist;
+        els.playerProgressFill.style.width = '0%';
+        els.playerTimer.textContent = `0:00 / 0:${PREVIEW_MAX_SECONDS}`;
+        els.miniPlayer.classList.remove('hidden');
+        syncPlayIcons(track.uid);
+
+        let started = false;
+        const freshUrl = await resolveFreshPreviewUrl(track, !track.preview);
+        if (attemptId !== state.playAttemptId) return;
+
+        const candidateUrls = [freshUrl, track.preview].filter((u, idx, arr) => Boolean(u) && arr.indexOf(u) === idx);
+        for (const candidateUrl of candidateUrls) {
+          started = await attemptAudioPlayback(candidateUrl);
+          if (attemptId !== state.playAttemptId) return;
+          if (started) break;
+        }
+
+        if (!started) {
+          const fallbackUrl = await resolveFreshPreviewUrl(track, true);
+          if (attemptId !== state.playAttemptId) return;
+          if (fallbackUrl && !candidateUrls.includes(fallbackUrl)) {
+            started = await attemptAudioPlayback(fallbackUrl);
+            if (attemptId !== state.playAttemptId) return;
+          }
+        }
+
+        if (started) {
+          state.isPlaying = true;
+          hideNotice();
+          syncPlayIcons();
+        } else {
+          state.isPlaying = false;
+          syncPlayIcons();
+          showNotice(`La vista previa de "${track.title}" no está disponible en este momento.`, false, 2600);
+        }
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (!state.currentTrack) return;
+        const cur = audio.currentTime || 0;
+        if (cur >= PREVIEW_MAX_SECONDS) {
+          audio.pause();
+          audio.currentTime = 0;
+          state.isPlaying = false;
+          els.playerProgressFill.style.width = '0%';
+          els.playerTimer.textContent = `0:00 / 0:${PREVIEW_MAX_SECONDS}`;
+          syncPlayIcons();
+          return;
+        }
+        const pct = Math.min(100, (cur / PREVIEW_MAX_SECONDS) * 100);
+        els.playerProgressFill.style.width = `${pct}%`;
+        els.playerTimer.textContent = `${formatSec(cur)} / 0:${PREVIEW_MAX_SECONDS}`;
+      });
+
+      audio.addEventListener('playing', () => {
+        if (!state.currentTrack) return;
+        state.isPlaying = true;
+        syncPlayIcons();
+      });
+
+      audio.addEventListener('pause', () => {
+        if (!state.currentTrack) return;
+        if ((audio.currentTime || 0) < PREVIEW_MAX_SECONDS - 0.05 && !audio.ended) {
+          state.isPlaying = false;
+          syncPlayIcons();
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        audio.currentTime = 0;
+        state.isPlaying = false;
+        els.playerProgressFill.style.width = '0%';
+        els.playerTimer.textContent = `0:00 / 0:${PREVIEW_MAX_SECONDS}`;
+        syncPlayIcons();
+      });
+
+      els.playerToggleBtn.addEventListener('click', () => {
+        if (state.currentTrack) togglePlayTrack(state.currentTrack);
+      });
+
+      els.playerProgressTrack.addEventListener('click', (e) => {
+        if (!state.currentTrack || !audio.duration) return;
+        const rect = els.playerProgressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * PREVIEW_MAX_SECONDS;
+      });
+
+      els.seedPlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.seedTrack) togglePlayTrack(state.seedTrack);
+      });
+
+      async function fetchMoreCandidatesWave() {
+        if (!state.seedTrack || !state._recProfile || state.isExpandingMore) return;
+        state.isExpandingMore = true;
+        const originalLabel = els.loadMoreBtn.textContent;
+        els.loadMoreBtn.textContent = 'Buscando más canciones...';
+        els.loadMoreBtn.disabled = true;
+
+        try {
+          const reqId = state.recRequestId;
+          const profile = state._recProfile;
+          const seedTrack = state.seedTrack;
+          const sceneKey = profile.classification.scene;
+          const scene = RadarEngine.SCENES[sceneKey];
+          if (!scene) return;
+
+          const existingKeys = new Set(
+            state.candidatePool.map((t) => RadarEngine.trackKey(t))
+          );
+          existingKeys.add(RadarEngine.trackKey(seedTrack));
+          const artistCounts = new Map();
+          state.candidatePool.forEach((t) => {
+            const a = RadarEngine.mainArtist(t.artist);
+            artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
+          });
+
+          const newlyAdded = [];
+          for (let attempt = 0; attempt < 4 && newlyAdded.length < PAGE_SIZE && state.expandPage < 30; attempt++) {
+            const wave = state.expandPage++;
+            const queryPool = scene.queries.concat(
+              (profile.classification.neighbors || [])
+                .map((n) => RadarEngine.SCENES[n] && RadarEngine.SCENES[n].queries[0])
+                .filter(Boolean)
+            );
+            const queries = [];
+            for (let i = 0; i < Math.min(4, queryPool.length); i++) {
+              queries.push(queryPool[(wave * 2 + i) % queryPool.length]);
+            }
+            const dzIndex = (wave * 25) % 100;
+            const [dzWaves, itWaves] = await Promise.all([
+              Promise.all(queries.map((q) => dzRequest('/search', { q, limit: 40, index: dzIndex }))),
+              Promise.all(queries.map((q) => RadarEngine.itunes(q, 30)))
+            ]);
+            if (reqId !== state.recRequestId) return;
+
+            const rawPool = [];
+            const seenWave = new Set();
+            const addRaw = (track) => {
+              if (!track || !track.title || !track.artist) return;
+              const key = RadarEngine.trackKey(track);
+              if (existingKeys.has(key) || seenWave.has(key)) return;
+              if (RadarEngine.baseTitle(track.title) === RadarEngine.baseTitle(seedTrack.title)) return;
+              if ((artistCounts.get(RadarEngine.mainArtist(track.artist)) || 0) >= 2) return;
+              seenWave.add(key);
+              rawPool.push(toEngineTrack(track));
+            };
+            dzWaves.forEach((res) => {
+              (Array.isArray(res && res.data) ? res.data : []).forEach((raw) => {
+                addRaw(normalizeDeezerTrack(raw, 30, 'wave_dz'));
+              });
+            });
+            itWaves.forEach((list) => (list || []).forEach(addRaw));
+
+            rawPool.forEach((t) => { t.classification = RadarEngine.classify(t, null); });
+            rawPool.sort((a, b) => {
+              const rank = (t) => (t.classification.scene === sceneKey ? 30 :
+                (profile.classification.neighbors || []).includes(t.classification.scene) ? 14 : 0) +
+                (t.genre ? 5 : 0) + (t.preview ? 4 : 0);
+              return rank(b) - rank(a);
+            });
+
+            const measured = rawPool.slice(0, 48);
+            await RadarEngine._inBatches(measured, 8, RadarEngine._enrichFeatures);
+            await RadarEngine._inBatches(
+              measured.filter((t) => !t.genre), 12, RadarEngine._enrichWithItunes
+            );
+            if (reqId !== state.recRequestId) return;
+            measured.forEach((t) => {
+              t.classification = RadarEngine.classify(t, t.features || null);
+            });
+
+            const scored = measured
+              .filter((t) => RadarEngine._passesGate(t, profile, 'strict'))
+              .map((t) => {
+                const sc = RadarEngine.scoreCandidate(t, profile, {
+                  similarity: 'strict', discovery: 0.55
+                });
+                t.pct = sc.pct;
+                t._score = sc.pct - (t.features ? 0 : 18);
+                return t;
+              })
+              .filter((t) => t.pct >= 52)
+              .sort((a, b) => b._score - a._score);
+
+            const ranked = RadarEngine.diversify(scored, {
+              similarity: 'strict', limit: PAGE_SIZE
+            });
+            for (const track of ranked) {
+              const key = RadarEngine.trackKey(track);
+              const artistKey = RadarEngine.mainArtist(track.artist);
+              if (existingKeys.has(key)) continue;
+              if ((artistCounts.get(artistKey) || 0) >= 2) continue;
+              const previous = newlyAdded.length
+                ? newlyAdded[newlyAdded.length - 1]
+                : state.candidatePool[state.candidatePool.length - 1];
+              if (previous && RadarEngine.mainArtist(previous.artist) === artistKey) continue;
+              existingKeys.add(key);
+              artistCounts.set(artistKey, (artistCounts.get(artistKey) || 0) + 1);
+              newlyAdded.push(fromEngineTrack(track));
+              if (newlyAdded.length >= PAGE_SIZE) break;
+            }
+          }
+
+          state.candidatePool.push(...newlyAdded);
+        } finally {
+          state.isExpandingMore = false;
+          els.loadMoreBtn.textContent = originalLabel;
+          els.loadMoreBtn.disabled = false;
+        }
+      }
+
+      els.loadMoreBtn.addEventListener('click', async () => {
+        if (state.isExpandingMore) return;
+        let remainingBefore = state.candidatePool.filter((t) => !state.shownTrackIds.has(t.uid)).length;
+        if (remainingBefore < PAGE_SIZE && state.expandPage < 30) {
+          await fetchMoreCandidatesWave();
+          remainingBefore = state.candidatePool.filter((t) => !state.shownTrackIds.has(t.uid)).length;
+        }
+        const prevShownCount = state.shownTrackIds.size;
+        if (remainingBefore > 0) {
+          renderRecommendationBatch();
+        }
+        const stillRemainingAfter = state.candidatePool.filter((t) => !state.shownTrackIds.has(t.uid)).length;
+        if (state.shownTrackIds.size === prevShownCount && stillRemainingAfter === 0) {
+          showNotice('No hay más canciones similares disponibles por ahora.', false, 2400);
+          if (state.expandPage >= 30) {
+            els.loadMoreWrap.classList.add('hidden');
+          }
+        } else {
+          els.loadMoreWrap.classList.toggle('hidden', stillRemainingAfter === 0 && state.expandPage >= 30);
+        }
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        clearTimeout(state.searchTimer);
+        state.searchTimer = setTimeout(() => {
+          handleLiveSearch(val);
+        }, 160);
+      });
+
+      els.searchInput.addEventListener('focus', () => {
+        if (els.searchInput.value.trim().length >= 2) {
+          handleLiveSearch(els.searchInput.value);
+        }
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        clearTimeout(state.searchTimer);
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        state.searchResults = [];
+        hideDropdown();
+        els.searchInput.focus();
+      });
+
+      els.searchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearTimeout(state.searchTimer);
+        const q = els.searchInput.value.trim();
+        if (!q) return;
+
+        const reqId = ++state.searchRequestId;
+        els.searchResultsDropdown.innerHTML = `
+          <div class="p-4 text-sm text-gray-300 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+            </svg>
+            <span>Buscando...</span>
+          </div>
+        `;
+        els.searchResultsDropdown.classList.remove('hidden');
+
+        const tracks = await searchTracksFlexible(q);
+        if (reqId !== state.searchRequestId) return;
+
+        state.searchResults = tracks;
+        renderDropdown(tracks, q);
+      });
+
+      els.searchResultsDropdown.addEventListener('click', (e) => {
+        const previewBtn = e.target.closest('[data-preview-index]');
+        if (previewBtn) {
+          e.stopPropagation();
+          const idx = Number(previewBtn.dataset.previewIndex);
+          const track = state.searchResults[idx];
+          if (track) togglePlayTrack(track);
+          return;
+        }
+
+        const row = e.target.closest('[data-result-index]');
+        if (row) {
+          const idx = Number(row.dataset.resultIndex);
+          const track = state.searchResults[idx];
+          if (track) selectSeedTrack(track);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#searchForm') && !e.target.closest('#searchResultsDropdown')) {
+          if (!els.searchResultsDropdown.classList.contains('hidden')) {
+            hideDropdown();
+          }
+        }
+      });
+
+      stopAndResetPlayer();
+    })();
+  </script>
 </body>
 </html>
