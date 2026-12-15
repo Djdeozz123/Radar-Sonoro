@@ -247,7 +247,7 @@
   <script>
     (() => {
       const PREVIEW_MAX_SECONDS = 20;
-      const PAGE_SIZE = 30;
+      const PAGE_SIZE = 18;
 
 /* Motor interno de recomendación centrado en la CANCIÓN (interfaz v6 intacta).
    Fuentes sin clave: iTunes Search vía JSONP (catálogo, género por track,
@@ -289,33 +289,33 @@
   var SCENES = {
     reggaeton: { label: 'Reggaetón / dembow', tempo: [82, 108], f: { energy: .72, danceability: .78, valence: .55, acousticness: .12, speechiness: .12, instrumentalness: .02 },
       genres: ['urbano latino', 'reggaeton', 'latino'], words: ['perreo', 'dembow', 'reggaeton', 'sandungueo', 'bellakeo'],
-      queries: ['reggaeton dembow', 'perreo reggaeton', 'dembow dominicano', 'reggaeton viejo perreo', 'urbano latino reggaeton', 'reggaeton romantico dembow'],
+      queries: ['reggaeton dembow', 'perreo reggaeton', 'dembow dominicano', 'reggaeton viejo perreo', 'urbano latino reggaeton', 'reggaeton romantico dembow', 'ozuna reggaeton', 'don omar reggaeton', 'wisin yandel reggaeton', 'jowell randy perreo'],
       neighbors: ['moombahton', 'latin_pop', 'trap_latino'] },
     moombahton: { label: 'Moombahton / latino electrónico', tempo: [104, 116], f: { energy: .78, danceability: .76, valence: .6, acousticness: .08, speechiness: .08, instrumentalness: .05 },
       genres: ['dance', 'electronica', 'urbano latino'], words: ['moombahton', 'baila conmigo'],
-      queries: ['dillon francis moombahton', 'major lazer moombahton', 'diplo moombahton latin', 'moombahton latin edm', 'moombahton', 'valentino khan moombahton'],
+      queries: ['dillon francis moombahton', 'major lazer moombahton', 'diplo moombahton latin', 'moombahton latin edm', 'moombahton', 'valentino khan moombahton', 'wiwek moombahton', 'gregor salto moombahton', 'jstjr moombahton', 'sak noel moombahton', 'gta moombahton', 'munchi moombahton'],
       neighbors: ['reggaeton', 'latin_pop', 'house'] },
     trap: { label: 'Trap / bass electrónico', tempo: [68, 82, 98, 114, 136, 160], f: { energy: .84, danceability: .64, valence: .36, acousticness: .03, speechiness: .07, instrumentalness: .16 },
       genres: ['dance', 'electronica', 'hip hop'], words: ['trap', 'twerk', 'bass'],
       queries: ['rl grime trap', 'flosstradamus trap', 'yellow claw trap', 'trap edm festival', 'carnage trap bass', 'nghtmre trap'],
       neighbors: ['dubstep', 'hardstyle', 'trap_latino'] },
-    dubstep: { label: 'Dubstep / melodic bass', tempo: [105, 116, 136, 154], f: { energy: .9, danceability: .54, valence: .34, acousticness: .04, speechiness: .05, instrumentalness: .3 },
+    dubstep: { label: 'Dubstep / melodic bass', tempo: [138, 156, 69, 78], f: { energy: .9, danceability: .54, valence: .34, acousticness: .04, speechiness: .05, instrumentalness: .3 },
       genres: ['dance', 'electronica'], words: ['dubstep', 'riddim', 'melodic bass'],
-      queries: ['excision dubstep', 'illenium melodic dubstep', 'seven lions melodic bass', 'slander melodic dubstep', 'virtual riot dubstep', 'wooli dubstep'],
+      queries: ['excision dubstep', 'illenium melodic dubstep', 'seven lions melodic bass', 'slander melodic dubstep', 'virtual riot dubstep', 'wooli dubstep', 'dubstep riddim', 'melodic dubstep', 'datsik dubstep', 'modestep dubstep'],
       neighbors: ['trap', 'hardstyle'] },
     hardstyle: { label: 'Hardstyle / hard dance', tempo: [148, 162], f: { energy: .96, danceability: .52, valence: .32, acousticness: .02, speechiness: .05, instrumentalness: .34 },
       genres: ['dance', 'electronica'], words: ['hardstyle', 'hard dance', 'rawstyle'],
       queries: ['headhunterz hardstyle', 'hardstyle rawstyle', 'd-block s-te-fan hardstyle', 'hard dance festival', 'coone hardstyle', 'wildstylez hardstyle'],
       neighbors: ['dubstep', 'big_room', 'trap'] },
-    big_room: { label: 'Big room / festival house', tempo: [124, 134], f: { energy: .9, danceability: .64, valence: .42, acousticness: .03, speechiness: .05, instrumentalness: .42 },
+    big_room: { label: 'Big room / festival house', tempo: [124, 134], f: { energy: .9, danceability: .55, valence: .3, acousticness: .03, speechiness: .06, instrumentalness: .25 },
       genres: ['dance', 'electronica'], words: ['big room', 'mainstage', 'festival'],
-      queries: ['big room festival house', 'blasterjaxx big room', 'dimitri vegas like mike festival', 'w&w dvbbs big room', 'hardwell big room', 'mainstage big room'],
+      queries: ['big room festival house', 'blasterjaxx big room', 'dimitri vegas like mike festival', 'w&w dvbbs big room', 'hardwell big room', 'mainstage big room', 'dvbbs big room', 'borgeous festival house', 'timmy trumpet big room', 'bassjackers big room', 'quintino festival', 'sander van doorn big room', 'borgeous big room', 'kshmr big room festival', 'makj festival house', 'dropgun big room', 'd-block s-te-fan big room', 'blasterjaxx festival 2014'],
       neighbors: ['progressive_house', 'hardstyle', 'house'] },
-    dutch_house: { label: 'Dutch house', tempo: [124, 132], f: { energy: .88, danceability: .68, valence: .55, acousticness: .03, speechiness: .07, instrumentalness: .15 },
+    dutch_house: { label: 'Dutch house', tempo: [124, 132], f: { energy: .88, danceability: .62, valence: .45, acousticness: .03, speechiness: .07, instrumentalness: .12 },
       genres: ['dance', 'electronica', 'house'], words: ['dutch house'],
       queries: ['afrojack dutch house', 'hardwell dutch house', 'chuckie dutch house', 'r3hab dutch house', 'dutch house edm', 'quintino dutch house'],
       neighbors: ['big_room'] },
-    progressive_house: { label: 'Progressive / melodic house', tempo: [122, 130], f: { energy: .78, danceability: .66, valence: .58, acousticness: .08, speechiness: .05, instrumentalness: .2 },
+    progressive_house: { label: 'Progressive / melodic house', tempo: [122, 130], f: { energy: .72, danceability: .68, valence: .62, acousticness: .08, speechiness: .05, instrumentalness: .12 },
       genres: ['dance', 'electronica'], words: ['progressive house', 'melodic house'],
       queries: ['progressive house festival', 'dubvision progressive house', 'martin garrix progressive house', 'alesso progressive house', 'melodic progressive house', 'third party progressive house'],
       neighbors: ['big_room', 'house', 'pop_dance'] },
@@ -375,25 +375,25 @@
   /* Consultas Deezer: artista o género solo (multi-palabra devuelve 0).
      Deezer trae ISRC + rank + preview: features en lote por ISRC. */
   var DZ_QUERIES = {
-    reggaeton: ['reggaeton', 'dembow', 'perreo', 'Ozuna'],
-    moombahton: ['Dillon Francis', 'Valentino Khan', 'JSTJR', 'moombahton', 'Major Lazer'],
-    trap: ['RL Grime', 'Flosstradamus', 'Baauer', 'TroyBoi', 'NGHTMRE', 'Carnage'],
-    dubstep: ['Excision', 'ILLENIUM', 'Seven Lions', 'SLANDER', 'Virtual Riot', 'Wooli'],
-    hardstyle: ['Headhunterz', 'Coone', 'hardstyle', 'Wildstylez'],
-    big_room: ['Blasterjaxx', 'Dimitri Vegas & Like Mike', 'W&W', 'DVBBS', 'Borgeous', 'Hardwell'],
+    reggaeton: ['reggaeton', 'dembow', 'perreo', 'Ozuna', 'Don Omar', 'Wisin & Yandel', 'Jowell & Randy', 'Daddy Yankee', 'Nicky Jam', 'Farruko'],
+    moombahton: ['Dillon Francis', 'Valentino Khan', 'JSTJR', 'moombahton', 'Major Lazer', 'Diplo', 'Sandro Silva', 'Wiwek', 'Gregor Salto', 'Sak Noel', 'GTA', 'Munchi', 'Dave Nada', 'Juan Magan'],
+    trap: ['RL Grime', 'Flosstradamus', 'Baauer', 'TroyBoi', 'NGHTMRE', 'Carnage', 'Yellow Claw', 'Ookay', 'Jauz', 'Slander'],
+    dubstep: ['Excision', 'ILLENIUM', 'Seven Lions', 'SLANDER', 'Virtual Riot', 'Wooli', 'Datsik', 'Modestep', 'Subtronics', 'Said The Sky'],
+    hardstyle: ['Headhunterz', 'Coone', 'hardstyle', 'Wildstylez', 'D-Block & S-te-Fan', 'Brennan Heart', 'Da Tweekaz', 'Sub Zero Project'],
+    big_room: ['Blasterjaxx', 'Dimitri Vegas & Like Mike', 'W&W', 'DVBBS', 'Borgeous', 'Hardwell', 'Timmy Trumpet', 'Bassjackers', 'Quintino', 'Ummet Ozcan', 'Tujamo', 'Tony Junior', 'KSHMR', 'MAKJ', 'Dropgun', 'D-Block & S-te-Fan', 'Sander van Doorn', 'Steve Aoki'],
     dutch_house: ['Afrojack', 'Chuckie', 'R3HAB', 'Quintino'],
     progressive_house: ['DubVision', 'Alesso', 'Third Party', 'progressive house'],
-    house: ['FISHER', 'Dom Dolla', 'MEDUZA', 'John Summit', 'tech house'],
+    house: ['FISHER', 'Dom Dolla', 'MEDUZA', 'John Summit', 'tech house', 'Chris Lake', 'James Hype', 'Disclosure', 'CamelPhat'],
     phonk: ['Kordhell', 'DVRST', 'phonk'],
     trap_latino: ['Anuel AA', 'Eladio Carrion', 'Bryant Myers', 'Almighty', 'Noriel', 'Miky Woodz'],
     rap: ['rap', 'hip hop'],
     latin_pop: ['pop latino', 'latin pop'],
     pop_dance: ['dance pop', 'synthpop'],
     rnb: ['r&b', 'soul'],
-    balada: ['Alejandro Fernandez', 'Luis Miguel', 'Camila', 'balada romantica'],
-    rock: ['rock en espanol', 'rock alternativo'],
-    metal: ['heavy metal', 'metalcore', 'Metallica'],
-    regional: ['corridos tumbados', 'regional mexicano', 'banda'],
+    balada: ['Alejandro Fernandez', 'Luis Miguel', 'Camila', 'balada romantica', 'Sin Bandera', 'Reik', 'Adele', 'Sam Smith'],
+    rock: ['rock en espanol', 'rock alternativo', 'Caifanes', 'Soda Stereo', 'Mana', 'Enanitos Verdes'],
+    metal: ['heavy metal', 'metalcore', 'Metallica', 'Megadeth', 'Slipknot', 'Judas Priest', 'Iron Maiden', 'Pantera'],
+    regional: ['corridos tumbados', 'regional mexicano', 'banda', 'Natanael Cano', 'Fuerza Regida', 'Peso Pluma', 'Junior H', 'Grupo Frontera'],
     cumbia: ['cumbia', 'cumbia sonidera'],
     jazz: ['jazz', 'bossa nova']
   };
@@ -487,7 +487,8 @@
        equivale a 64. */
     var v = [tempo];
     if (tempo < 92) v.push(tempo * 2);
-    if (tempo > 118) v.push(tempo / 2);
+    if (tempo > 165) { v.push(tempo / 1.5); v.push(tempo / 2); }
+    else if (tempo > 118) v.push(tempo / 2);
     return v;
   }
   function tempoFit(tempo, ranges) {
@@ -554,11 +555,31 @@
         if (features.danceability >= 0.68 && ['dubstep', 'hardstyle'].indexOf(key) >= 0) score -= 9;
         if (features.danceability <= 0.58 && ['trap', 'moombahton', 'house', 'reggaeton'].indexOf(key) >= 0) score -= 12;
         if (features.instrumentalness >= 0.35 && ['trap', 'moombahton'].indexOf(key) >= 0) score -= 8;
-        if (features.valence >= 0.65 && ['big_room', 'dubstep', 'hardstyle'].indexOf(key) >= 0) score -= 6;
+        if (features.valence >= 0.65 && ['big_room', 'dubstep', 'hardstyle', 'trap'].indexOf(key) >= 0) score -= 10;
         if (features.speechiness >= 0.18 && ['regional', 'cumbia', 'balada', 'jazz', 'big_room', 'dutch_house', 'dubstep', 'hardstyle', 'moombahton', 'rnb', 'pop_dance', 'latin_pop', 'house', 'progressive_house'].indexOf(key) >= 0) score -= 12;
         if (features.energy >= 0.92 && ['moombahton', 'progressive_house', 'latin_pop', 'balada'].indexOf(key) >= 0) score -= 8;
         if (features.instrumentalness >= 0.28 && ['reggaeton', 'trap_latino', 'latin_pop', 'balada', 'regional', 'rap'].indexOf(key) >= 0) score -= 12;
         if (features.instrumentalness <= 0.02 && features.speechiness >= 0.14 && ['big_room', 'dutch_house', 'hardstyle'].indexOf(key) >= 0) score -= 6;
+        /* Himno festival/big room: 124-134 (o múltiplo de detección),
+           energía alta, baile contenido y mood oscuro. Eso no es
+           progressive melódico ni dubstep aunque comparta Dance. */
+        var normTempo = features.tempo > 165 ? features.tempo / 1.5 : features.tempo;
+        var festivalDrop = normTempo >= 123 && normTempo <= 135 && features.energy >= 0.74 &&
+          features.danceability <= 0.72 && features.valence <= 0.38 && features.acousticness <= 0.12;
+        if (festivalDrop) {
+          if (key === 'big_room') score += 22;
+          else if (key === 'dutch_house') score += 8;
+          else if (key === 'progressive_house') score -= 16;
+          else if (key === 'house') score -= 14;
+          else if (key === 'dubstep') score -= 18;
+          else if (key === 'trap') score -= 12;
+          else if (key === 'hardstyle') score -= 10;
+        }
+        if (features.valence < 0.22 && ['progressive_house', 'pop_dance', 'latin_pop', 'house'].indexOf(key) >= 0) score -= 10;
+        if (features.tempo >= 138 && features.tempo <= 147 && features.energy >= 0.85 &&
+            features.danceability <= 0.62 && key === 'dubstep') score += 8;
+        if (features.tempo >= 148 && features.tempo <= 162 && features.energy >= 0.93 && key === 'hardstyle') score += 14;
+        if (features.tempo >= 148 && key === 'dubstep') score -= 8;
       }
       /* Procedencia de consulta de subgénero: señal fuerte pero no
          absoluta; si las features dicen otro subgénero, puede perder. */
@@ -771,10 +792,14 @@
     if (track.isrc) return Promise.resolve(track.isrc);
     return deezerJsonp('/search', { q: splitArtists(track.artist)[0] + ' ' + baseTitle(track.title), limit: 5 })
       .then(function (d) {
-        var bt = baseTitle(track.title), ma = mainArtist(track.artist), found = '';
+        var bt = baseTitle(track.title), ma = mainArtist(track.artist), found = '', best = -1;
         (d && d.data ? d.data : []).forEach(function (r) {
-          if (found || !r.isrc) return;
-          if (baseTitle(r.title) === bt && mainArtist(r.artist && r.artist.name) === ma) found = r.isrc;
+          if (!r.isrc || baseTitle(r.title) !== bt || mainArtist(r.artist && r.artist.name) !== ma) return;
+          var sc = 50;
+          if (track.duration && r.duration) sc -= Math.min(30, Math.abs(track.duration - r.duration));
+          if (/remix|live|acoustic|karaoke/i.test((r.album && r.album.title) || '') &&
+              !/remix|live|acoustic/i.test(track.album || '')) sc -= 25;
+          if (sc > best) { best = sc; found = r.isrc; }
         });
         return found;
       }).catch(function () { return ''; });
@@ -810,7 +835,7 @@
           else if (--pending === 0) resolve(null);
         }).catch(function () { if (!done && --pending === 0) resolve(null); });
       });
-      setTimeout(function () { if (!done) { done = true; resolve(null); } }, 6500);
+      setTimeout(function () { if (!done) { done = true; resolve(null); } }, 3800);
     });
     return Promise.all([enrichP, featP]).then(function (r) {
       var p = { track: track, features: r[1], reccoId: track.reccoId || null,
@@ -857,8 +882,8 @@
     parts += 6;
     /* Choque de mundo: castigo duro y techo de %, la energía no lo salva. */
     if (worldClash) score -= 48;
-    if (cand.year && seed.year && Math.abs(cand.year - seed.year) <= 4) { score += 4; reasons.push('misma época (' + cand.year + ')'); }
-    parts += 4;
+    if (cand.year && seed.year) { var yd = Math.abs(cand.year - seed.year); if (yd <= 3) { score += 7; reasons.push('misma época (' + cand.year + ')'); } else if (yd <= 6) score += 3; else if (yd > 11) score -= 3; }
+    parts += 7;
     /* Mismo artista: alguna está bien, pero sin bono; mismo álbum
        penaliza para descubrir otros artistas, no repetir el disco. */
     if (cand.album && seed.album && norm(cand.album) === norm(seed.album)) score -= 7;
@@ -871,6 +896,7 @@
     if (opts.moodShift && cf) score -= Math.abs((f ? f.valence : 0.5) + opts.moodShift - cf.valence) * 12;
     if (isVersion(cand) && !isVersion(seed)) score -= 9;
     if (/^(big room house|big room festival|drift phonk|phonk drift|moombahton|reggaeton|dembow|house music|dubstep|hardstyle|trap music|festival)$/.test(baseTitle(cand.title))) score -= 10;
+    if (/christmas|jingle bell|santa claus|navidad|halloween/.test(norm(cand.title)) && !/christmas|jingle|navidad/.test(norm(seed.title))) score -= 25;
     /* Títulos genéricos/de stock con el nombre del género: no es descubrimiento. */
     if (/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow|balada|workout|dj mix)\b/.test(norm(cand.title)) &&
         !/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow)\b/.test(norm(seed.title))) score -= 13;
@@ -885,12 +911,17 @@
   function diversify(scored, opts) {
     opts = opts || {};
     var lambda = opts.similarity === 'strict' ? 0.88 : opts.similarity === 'explore' ? 0.62 : 0.76;
-    var maxPerArtist = 2, out = [], counts = {}, pool = scored.slice();
+    var out = [], counts = {}, pool = scored.slice();
     while (pool.length && out.length < (opts.limit || 30)) {
       var bestIdx = -1, bestVal = -Infinity;
       for (var i = 0; i < pool.length; i++) {
         var c = pool[i], a = mainArtist(c.artist);
-        if ((counts[a] || 0) >= maxPerArtist) continue;
+        var inWindow = 0;
+        for (var w = Math.max(0, out.length - 17); w < out.length; w++) {
+          if (mainArtist(out[w].artist) === a) inWindow++;
+        }
+        if (inWindow >= 2) continue;
+        if ((counts[a] || 0) >= 12) continue;
         if (out.length && mainArtist(out[out.length - 1].artist) === a) continue;
         var redundancy = 0;
         out.forEach(function (o) {
@@ -972,19 +1003,22 @@
       if (id && !byKey[id]) { byKey[id] = t; ids.push(id); }
     });
     if (!ids.length) return Promise.resolve(list);
-    return fetchJson('https://api.reccobeats.com/v1/audio-features?ids=' + ids.join(','), 3000)
-      .then(function (j) {
-        (j.content || []).forEach(function (f) {
-          var t = byKey[f.id] || byKey[f.isrc];
-          if (t && !t.features) t.features = f;
-        });
-        return list;
-      }).catch(function () { return list; });
+    var chunks = [];
+    for (var i = 0; i < ids.length; i += 30) chunks.push(ids.slice(i, i + 30));
+    return Promise.all(chunks.map(function (chunk) {
+      return fetchJson('https://api.reccobeats.com/v1/audio-features?ids=' + chunk.join(','), 3500)
+        .then(function (j) {
+          (j.content || []).forEach(function (f) {
+            var t = byKey[f.id] || byKey[f.isrc];
+            if (t && !t.features) t.features = f;
+          });
+        }).catch(function () {});
+    })).then(function () { return list; });
   }
   function measureList(list, deadlineMs) {
     var withId = list.filter(function (t) { return t.reccoId || t.isrc; });
-    var without = list.filter(function (t) { return !t.reccoId && !t.isrc && !t.features && !t._featTried; }).slice(0, 8);
-    var jobs = Promise.all([batchFeatures(withId), inBatches(without, 10, enrichFeatures)]);
+    var without = list.filter(function (t) { return !t.reccoId && !t.isrc && !t.features && !t._featTried; }).slice(0, 18);
+    var jobs = Promise.all([batchFeatures(withId), inBatches(without, 18, enrichFeatures)]);
     return Promise.race([jobs, delay(deadlineMs || 3800)]).then(function () {
       list.forEach(function (t) { t.classification = classify(t, t.features || null); });
       return list;
@@ -1013,6 +1047,7 @@
                    (seedScene === 'big_room' && candScene === 'dutch_house');
       if (candScene !== seedScene && !pairOk) return false;
       if (genreClash || sceneClash) return false;
+      if (/^(pop|k pop|fitness workout|fitness and workout)$/i.test(norm(cand.genre)) && SCENE_FAMILY[seedScene] === 'electronic') return false;
       /* Género de catálogo específico de otro subgénero: fuera. */
       if (cand.genre) {
         var keys = Object.keys(SCENES);
@@ -1028,7 +1063,8 @@
          del subgénero o procedencia muy fuerte: así no se cuela pop
          de una consulta de artista (hardstyle -> Marshmello). */
       if (!cand.features && genreWeight(seedScene, cand.genre) < 24 &&
-          !(cand._hint === seedScene && typeof cand._pos === 'number' && cand._pos <= 2 && cand.genre)) return false;
+          !(cand._hint === seedScene && cand.genre && genreWeight(seedScene, cand.genre) >= 14 &&
+            cand.classification && cand.classification.margin >= 8)) return false;
       return true;
     }
     if (similarity === 'explore') {
@@ -1063,16 +1099,19 @@
         return list || [];
       }
       function sceneJobs(queries, dzQueries) {
-        var jobs = queries.map(function (q) { return itunes(q, 25).then(tag); });
+        var jobs = queries.map(function (q) { return itunes(q, 40).then(tag); });
         (dzQueries || []).forEach(function (q) {
-          jobs.push(deezerJsonp('/search', { q: q, limit: 25 }).then(function (d) {
+          jobs.push(deezerJsonp('/search', { q: q, limit: 40 }).then(function (d) {
             return tag(d && d.data ? d.data.map(fromDeezer) : []);
           }));
         });
         return jobs;
       }
       var jobs;
-      if (scene) jobs = sceneJobs(scene.queries.slice(0, 5), (scene.dzQueries || []).slice(0, 6));
+      if (scene && (sceneKey === 'big_room' || sceneKey === 'dutch_house')) {
+        jobs = sceneJobs(SCENES.big_room.queries.slice(0, 12).concat(SCENES.dutch_house.queries.slice(0, 4)),
+          (SCENES.big_room.dzQueries || []).slice(0, 18).concat((SCENES.dutch_house.dzQueries || []).slice(0, 4)));
+      } else if (scene) jobs = sceneJobs(scene.queries.slice(0, 10), (scene.dzQueries || []).slice(0, 14));
       else {
         jobs = [itunes(seedTrack.artist, 20)];
         if (profile.reccoId) jobs.push(reccoRecommend(profile.reccoId, 40));
@@ -1130,41 +1169,48 @@
           return t;
         }).sort(function (a, b) { return b._score - a._score; });
       }
-      return Promise.all(jobs).then(function (pools) {
-        addPools(pools);
+      var collected = [];
+      jobs.forEach(function (j) { j.then(function (list) { collected.push(list); }); });
+      return Promise.race([Promise.all(jobs), delay(2600)]).then(function () {
+        addPools(collected);
         progress('Midiendo candidatas contra la canción…');
         var rankedPool = rankPool(pool);
-        var first = rankedPool.slice(0, 28);
-        var rest = rankedPool.slice(28, 52);
-        return measureList(first, 2800).then(function () {
+        var first = rankedPool.slice(0, 130);
+        var rest = rankedPool.slice(130, 220);
+        return measureList(first, 3400).then(function () {
+          var needGenre = first.filter(function (t) { return !t.genre; }).slice(0, 48);
+          var genreP = needGenre.length ? inBatches(needGenre, 24, enrichWithItunes) : Promise.resolve();
+          return Promise.race([genreP, delay(1200)]);
+        }).then(function () {
+          first.forEach(function (t) { t.classification = classify(t, t.features || null); });
           var scored = scoreAll(first);
-          if (scored.length < 10 && rest.length) {
-            return measureList(rest, 2200).then(function () { return scoreAll(first.concat(rest)); });
+          if (scored.length < 80 && rest.length) {
+            return measureList(rest, 3000).then(function () { return scoreAll(first.concat(rest)); });
           }
           return scored;
         }).then(function (scored) {
           /* Si el subgénero deja pocas, más consultas del MISMO subgénero
              en paralelo; jamás rellenar con vecinos. */
-          if (scored.length >= 4 || !scene) return scored;
-          var extra = scene.queries.slice(5);
+          if (scored.length >= 80 || !scene) return scored;
+          var extra = scene.queries.slice(10);
           if (!extra.length) extra = [scene.label.split('/')[0].trim() + ' ' + (scene.words[0] || '')];
-          return Promise.all(sceneJobs(extra, (scene.dzQueries || []).slice(5))).then(function (pools2) {
+          return Promise.all(sceneJobs(extra.length ? extra : [scene.label.split('/')[0].trim()], (scene.dzQueries || []).slice(12))).then(function (pools2) {
             var before = pool.length;
             addPools(pools2);
-            var fresh = rankPool(pool.slice(before)).slice(0, 22);
+            var fresh = rankPool(pool.slice(before)).slice(0, 90);
             if (!fresh.length) return scored;
-            return measureList(fresh, 2200).then(function () {
+            return measureList(fresh, 3000).then(function () {
               return scoreAll(first.concat(rest).concat(fresh));
             });
           });
         }).then(function (scored) {
-          var floor = opts.similarity === 'strict' ? 48 : opts.similarity === 'explore' ? 30 : 42;
+          var floor = opts.similarity === 'strict' ? 44 : opts.similarity === 'explore' ? 30 : 40;
           var filtered = scored.filter(function (t) { return t.pct >= floor; });
-          if (filtered.length < 10) filtered = scored.slice(0, Math.max(10, filtered.length));
-          var ranked = diversify(filtered, { similarity: opts.similarity, limit: opts.limit || 36 });
-          var needCover = ranked.filter(function (t) { return !t.cover || !t.preview; });
+          if (filtered.length < 60) filtered = scored;
+          var ranked = diversify(filtered, { similarity: opts.similarity, limit: opts.limit || 140 });
+          var needCover = ranked.slice(0, 36).filter(function (t) { return !t.cover || !t.preview; });
           var enrichP = needCover.length ? inBatches(needCover, 12, enrichWithItunes) : Promise.resolve();
-          return Promise.race([enrichP, delay(1800)]).then(function () {
+          return Promise.race([enrichP, delay(600)]).then(function () {
             if (opts.onlyPreview) ranked = ranked.filter(function (t) { return t.preview; });
             var out = { profile: profile, results: ranked, poolSize: pool.length };
             recCache[cacheKey] = out;
@@ -1746,7 +1792,7 @@
         const out = await RadarEngine.recommend(seed, {
           similarity: 'strict',
           discovery: 0.55,
-          limit: 36
+          limit: 140
         });
         if (reqId !== state.recRequestId) return [];
         state.sceneProfile = out.profile;
@@ -1870,6 +1916,10 @@
           hideNotice();
           state.candidatePool = Array.isArray(pool) ? pool : [];
           renderRecommendationBatch();
+          const reserve = state.candidatePool.filter((t) => !state.shownTrackIds.has(t.uid)).length;
+          if (reserve < PAGE_SIZE * 3 && state.expandPage < 30) {
+            fetchMoreCandidatesWave(true);
+          }
         } catch (_) {
           if (reqId !== state.recRequestId) return;
           hideNotice();
@@ -2081,12 +2131,14 @@
         if (state.seedTrack) togglePlayTrack(state.seedTrack);
       });
 
-      async function fetchMoreCandidatesWave() {
+      async function fetchMoreCandidatesWave(silent) {
         if (!state.seedTrack || !state._recProfile || state.isExpandingMore) return;
         state.isExpandingMore = true;
         const originalLabel = els.loadMoreBtn.textContent;
-        els.loadMoreBtn.textContent = 'Buscando más canciones...';
-        els.loadMoreBtn.disabled = true;
+        if (!silent) {
+          els.loadMoreBtn.textContent = 'Buscando más canciones...';
+          els.loadMoreBtn.disabled = true;
+        }
 
         try {
           const reqId = state.recRequestId;
@@ -2101,23 +2153,24 @@
           );
           existingKeys.add(RadarEngine.trackKey(seedTrack));
           const artistCounts = new Map();
-          state.candidatePool.forEach((t) => {
-            const a = RadarEngine.mainArtist(t.artist);
-            artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
-          });
 
           const newlyAdded = [];
-          for (let attempt = 0; attempt < 4 && newlyAdded.length < PAGE_SIZE && state.expandPage < 30; attempt++) {
+          for (let attempt = 0; attempt < 6 && newlyAdded.length < PAGE_SIZE && state.expandPage < 30; attempt++) {
             const wave = state.expandPage++;
+            const dzPool = (scene.dzQueries && scene.dzQueries.length) ? scene.dzQueries : scene.queries;
+            const dzQueries = [];
+            for (let i = 0; i < Math.min(8, dzPool.length); i++) {
+              dzQueries.push(dzPool[(wave * 3 + i) % dzPool.length]);
+            }
             const queryPool = scene.queries;
             const queries = [];
-            for (let i = 0; i < Math.min(4, queryPool.length); i++) {
+            for (let i = 0; i < Math.min(6, queryPool.length); i++) {
               queries.push(queryPool[(wave * 2 + i) % queryPool.length]);
             }
-            const dzIndex = (wave * 25) % 100;
+            const dzIndex = 50 + wave * 50;
             const [dzWaves, itWaves] = await Promise.all([
-              Promise.all(queries.map((q) => dzRequest('/search', { q, limit: 40, index: dzIndex }))),
-              Promise.all(queries.map((q) => RadarEngine.itunes(q, 30)))
+              Promise.all(dzQueries.map((q) => dzRequest('/search', { q, limit: 50, index: dzIndex }))),
+              Promise.all(queries.map((q) => RadarEngine.itunes(q, 50)))
             ]);
             if (reqId !== state.recRequestId) return;
 
@@ -2128,7 +2181,7 @@
               const key = RadarEngine.trackKey(track);
               if (existingKeys.has(key) || seenWave.has(key)) return;
               if (RadarEngine.baseTitle(track.title) === RadarEngine.baseTitle(seedTrack.title)) return;
-              if ((artistCounts.get(RadarEngine.mainArtist(track.artist)) || 0) >= 2) return;
+              if ((artistCounts.get(RadarEngine.mainArtist(track.artist)) || 0) >= 6) return;
               seenWave.add(key);
               rawPool.push(toEngineTrack(track));
             };
@@ -2148,8 +2201,8 @@
             });
 
             rawPool.forEach((t) => { t._hint = sceneKey; });
-            const measured = rawPool.slice(0, 28);
-            await RadarEngine._measureList(measured, 3800);
+            const measured = rawPool.slice(0, 110);
+            await RadarEngine._measureList(measured, 4200);
             if (reqId !== state.recRequestId) return;
 
             const scored = measured
@@ -2162,7 +2215,7 @@
                 t._score = sc.pct - (t.features ? 0 : 18);
                 return t;
               })
-              .filter((t) => t.pct >= 52)
+              .filter((t) => t.pct >= 44)
               .sort((a, b) => b._score - a._score);
 
             const ranked = RadarEngine.diversify(scored, {
@@ -2187,8 +2240,10 @@
           state.candidatePool.push(...newlyAdded);
         } finally {
           state.isExpandingMore = false;
-          els.loadMoreBtn.textContent = originalLabel;
-          els.loadMoreBtn.disabled = false;
+          if (!silent) {
+            els.loadMoreBtn.textContent = originalLabel;
+            els.loadMoreBtn.disabled = false;
+          }
         }
       }
 
