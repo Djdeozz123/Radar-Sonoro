@@ -7,6 +7,6 @@ app = (root/'js/app.js').read_text()
 html = html.replace('<link rel="stylesheet" href="css/style.css">', '<style>\n'+css+'\n</style>')
 html = html.replace('<script src="js/engine.js"></script>', '<script>\n'+engine+'\n</script>')
 html = html.replace('<script src="js/app.js"></script>', '<script>\n'+app+'\n</script>')
-out = pathlib.Path.home()/'workspace/your_files/radar-sonoro-v9.html'
+out = pathlib.Path.home()/'workspace/your_files/radar-sonoro-v10.html'
 out.write_text(html)
 print(out, len(html))

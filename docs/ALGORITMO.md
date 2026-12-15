@@ -1,4 +1,4 @@
-# Algoritmo Radar Sonoro v8
+# Algoritmo Radar Sonoro v10
 
 ## Diagnóstico v6
 La v6 clasificaba con catálogos manuales por artista/escena EDM, reforzaba
@@ -24,8 +24,8 @@ Dedupe por título base + artista principal; fuera la propia canción.
 ## Puntuación explicable (0-100)
 Distancia de audio-features, cercanía de BPM, misma escena/vecina, mismo
 género de catálogo, época cercana, tonalidad, popularidad según control de
-descubrimiento y penalización a remixes/live/karaoke. Mismo artista: +2
-solo desempate. Cada tarjeta lista sus razones.
+descubrimiento y penalización a remixes/live/karaoke. Mismo artista: sin bono, máximo 2 y nunca seguidas;
+mismo álbum penaliza (descubrir otros artistas, no repetir el disco). Cada tarjeta lista sus razones.
 
 ## Diversidad MMR
 Re-ranking maximal-marginal-relevance: máximo 2 por artista, nunca dos
@@ -34,3 +34,23 @@ Similitud estricta/equilibrada/explorar cambia lambda y piso de %.
 
 ## Ejemplo verificado en vivo
 Dos canciones del mismo artista en mundos distintos (moombahton/latino vs trap/bass, 0 big room) confirmaron que clasifica la canción, no el artista.
+
+## Candado general de mundo (v10)
+Fallo real: bases big room recomendaban metal en «muy parecidas» y, al
+reproducir, se clasificaban phonk (valence baja + instrumental alto), una
+semilla sin género/features caía a reggaetón por defecto y candidatas
+ReccoBeats sin género solo recibían −10. Corrección general para todos los
+mundos: familias compatibles (electrónica, guitarra, regional, tropical,
+urbano latino, hip-hop, phonk, pop, jazz), peso de género por escena
+(Dance = big room/house, no phonk), género de candidatas completado ANTES
+de puntuar, semilla enriquecida antes de clasificar, escena desconocida sin
+inventar, tempo medio/doble solo donde es real, distancia de features con
+pesos (baile/instrumental/acústica/vocal separan; la energía sola no) y
+puerta por modo: estricto = misma escena o vecina compatible con género que
+no contradiga; sin género conocido no se cuela por energía sola. Si el
+candado deja pocas, se miden más candidatas afines; nunca se rellena con
+otro género. Matriz estricta verificada con APIs reales el 2026-12-15
+(big room, metal, reggaetón, regional, cumbia, rock en español, balada,
+pop/R&B, trap, house/progressive, dubstep, hardstyle, phonk, moombahton,
+latin pop, rap, jazz): 0 mundos incompatibles en el top 12 y máximo 2 por
+artista en todos los casos.

@@ -25,11 +25,19 @@
     audio: new Audio(), playingKey: null };
   state.audio.preload = 'none';
 
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" rx="1.4"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4"/></svg>';
+  function loaderHtml(msg) {
+    return '<div class="loadrow"><span class="radar" aria-hidden="true"></span>' +
+      '<span class="grow">' + esc(msg) + '</span>' +
+      '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>';
+  }
   function status(msg, isError) {
     var el = $('status');
     if (!msg) { el.classList.add('hidden'); el.innerHTML = ''; return; }
     el.classList.remove('hidden');
-    el.innerHTML = esc(msg) + (isError ? ' <button type="button" id="retryBtn">Reintentar</button>' : '');
+    el.innerHTML = isError ? esc(msg) + ' <button type="button" id="retryBtn">Reintentar</button>'
+                           : loaderHtml(msg);
     if (isError && state.seed) $('retryBtn').addEventListener('click', function () { runRecommend(state.seed); });
   }
   function fmtDur(s) { if (!s) return ''; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
@@ -48,7 +56,7 @@
     $('clearBtn').classList.toggle('hidden', !this.value);
     clearTimeout(debounce);
     if (q.length < 2) { hideDropdown(); return; }
-    showDropdown('<div class="row">Buscando «' + esc(q) + '»…</div>');
+    showDropdown('<div class="row">' + loaderHtml('Buscando «' + q + '»…') + '</div>');
     debounce = setTimeout(function () { doSearch(q); }, 260);
   });
   $('searchInput').addEventListener('focus', function () {
@@ -72,7 +80,7 @@
   });
   function doSearch(q, pickFirst) {
     var seq = ++state.searchSeq;
-    showDropdown('<div class="row">Buscando «' + esc(q) + '»…</div>');
+    showDropdown('<div class="row">' + loaderHtml('Buscando «' + q + '»…') + '</div>');
     E.searchCatalog(q).then(function (list) {
       if (seq !== state.searchSeq) return; /* respuesta vieja: no sobrescribe */
       lastQuery = q;
@@ -126,7 +134,7 @@
     $('resultsSection').classList.add('hidden');
     status('Analizando «' + track.title + '»…');
     $('seedSection').classList.remove('hidden');
-    $('seedSection').innerHTML = '<div class="skel"></div><div class="skel"></div>';
+    $('seedSection').innerHTML = '<div class="skel"></div><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
     E.recommend(track, options(), function (msg) { if (seq === state.recSeq) status(msg); })
       .then(function (out) {
         if (seq !== state.recSeq) return;
@@ -159,7 +167,7 @@
       '<div class="grow"><div class="kicker">Canción base</div><h2>' + esc(t.title) + '</h2>' +
       '<div class="sub" style="font-size:15px">' + esc(t.artist) + (t.album ? ' · ' + esc(t.album) : '') + '</div>' +
       '<div class="chips">' + chips.join('') + '</div></div>' +
-      (t.preview ? '<button type="button" class="play" data-play-seed aria-label="Escuchar preview de la canción base">▶</button>' : '') +
+      (t.preview ? '<button type="button" class="play" data-play-seed data-play-key="' + esc(E.trackKey(t)) + '" aria-label="Escuchar preview de la canción base">' + ICON_PLAY + '</button>' : '') +
       '</div>' +
       (f ? '<div class="bars">' + bar('Energía', f.energy) + bar('Baile', f.danceability) +
         bar('Mood alegre', f.valence) + bar('Acústica', f.acousticness) +
@@ -173,7 +181,7 @@
 
   function recCard(t, i) {
     var q = encodeURIComponent(t.artist + ' ' + t.title);
-    return '<article class="rec">' + coverImg(t) + '<div class="grow">' +
+    return '<article class="rec anim-in" style="animation-delay:' + Math.min(i * 45, 405) + 'ms">' + coverImg(t) + '<div class="grow">' +
       '<div style="display:flex;justify-content:space-between;gap:8px"><div class="title">' + esc(t.title) + '</div>' +
       (typeof t.pct === 'number' ? '<div class="pct">' + t.pct + '%</div>' : '') + '</div>' +
       '<div class="sub">' + esc(t.artist) + (t.year ? ' · ' + t.year : '') + (t.genre ? ' · ' + esc(t.genre) : '') +
@@ -181,7 +189,7 @@
       (t.classification ? '<div class="sub">' + esc(t.classification.label) + '</div>' : '') +
       (t.reasons && t.reasons.length ? '<div class="reasons">✓ ' + esc(t.reasons.join(' · ')) + '</div>' : '') +
       '<div class="actions">' +
-      (t.preview ? '<button type="button" data-play="' + i + '">▶ Preview</button>' : '') +
+      (t.preview ? '<button type="button" class="playbtn" data-play="' + i + '" data-play-key="' + esc(E.trackKey(t)) + '" data-label="Preview" aria-label="Escuchar preview de ' + esc(t.title) + '"><span class="play-ico">' + ICON_PLAY + '</span><span>Preview</span></button>' : '') +
       '<button type="button" data-similar="' + i + '">Similares desde esta</button>' +
       '<button type="button" data-fav="' + i + '">' + (isFav(t) ? '♥ Guardada' : '♡ Favorita') + '</button>' +
       '<a target="_blank" rel="noopener" href="https://open.spotify.com/search/' + q + '">Spotify</a>' +
@@ -277,9 +285,26 @@
   $('playerToggle').addEventListener('click', function () {
     if (state.audio.paused) state.audio.play().catch(function () {}); else state.audio.pause();
   });
-  state.audio.addEventListener('play', function () { $('playerToggle').textContent = '❚❚'; });
-  state.audio.addEventListener('pause', function () { $('playerToggle').textContent = '▶'; });
-  state.audio.addEventListener('ended', function () { $('playerToggle').textContent = '▶'; });
+  function refreshPlayButtons() {
+    var playing = !state.audio.paused && state.playingKey;
+    document.querySelectorAll('[data-play-key]').forEach(function (b) {
+      var isThis = playing && b.getAttribute('data-play-key') === state.playingKey;
+      b.classList.toggle('playing', !!isThis);
+      var ico = b.querySelector('.play-ico');
+      var icon = isThis ? ICON_PAUSE : ICON_PLAY;
+      if (ico) ico.innerHTML = icon;
+      else if (b.classList.contains('play')) b.innerHTML = icon;
+      if (b.getAttribute('data-label')) {
+        var label = b.querySelectorAll('span')[1];
+        if (label) label.textContent = isThis ? 'Pausar' : b.getAttribute('data-label');
+      }
+    });
+    $('playerToggle').innerHTML = state.audio.paused ? ICON_PLAY : ICON_PAUSE;
+    $('playerToggle').classList.toggle('playing', !state.audio.paused);
+  }
+  state.audio.addEventListener('play', refreshPlayButtons);
+  state.audio.addEventListener('pause', refreshPlayButtons);
+  state.audio.addEventListener('ended', refreshPlayButtons);
   state.audio.addEventListener('timeupdate', function () {
     var d = state.audio.duration || 30;
     $('progressFill').style.width = Math.min(100, state.audio.currentTime / d * 100) + '%';
@@ -288,5 +313,6 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && !state.audio.paused) state.audio.pause();
   });
+  $('playerToggle').innerHTML = ICON_PLAY;
   renderFavs(); renderHistory();
 })();
