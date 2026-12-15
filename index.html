@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar Sonoro — App By MikeWzk</title>
+<meta name="description" content="Descubre canciones similares a la que busques.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">♫</div>
+      <div><h1>Radar Sonoro</h1><p>App By MikeWzk</p></div>
+    </div>
+    <div class="searchbox">
+      <form id="searchForm" class="searchrow" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Escribe artista o canción…" aria-label="Buscar canción o artista" autocomplete="off">
+        <button id="clearBtn" class="hidden" type="button" aria-label="Limpiar búsqueda">✕</button>
+        <button class="primary" type="submit">Buscar</button>
+      </form>
+      <div id="dropdown" class="dropdown hidden" role="listbox" aria-label="Resultados de búsqueda"></div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" data-tab="results" aria-selected="true">Similares</button>
+      <button type="button" data-tab="favs" aria-selected="false">♥ Favoritas</button>
+      <button type="button" data-tab="history" aria-selected="false">Historial</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+  <section id="seedSection" class="hidden"></section>
+  <section id="controlsSection" class="card hidden" aria-label="Ajustes de recomendación">
+    <div class="controls">
+      <label>Similitud
+        <select id="optSimilarity"><option value="strict">Muy parecidas</option><option value="balanced" selected>Equilibrado</option><option value="explore">Explorar vecinos</option></select></label>
+      <label>Energía
+        <select id="optEnergy"><option value="-0.18">Más tranquila</option><option value="0" selected>Como la base</option><option value="0.18">Más intensa</option></select></label>
+      <label>Mood
+        <select id="optMood"><option value="-0.2">Más melancólico</option><option value="0" selected>Como la base</option><option value="0.2">Más alegre</option></select></label>
+      <label>Descubrimiento
+        <select id="optDiscovery"><option value="0.15">Hits conocidos</option><option value="0.5" selected>Mezcla</option><option value="0.9">Descubrir joyas</option></select></label>
+      <label class="check"><input type="checkbox" id="optExcludeArtist"> Excluir mismo artista</label>
+      <label class="check"><input type="checkbox" id="optOnlyPreview"> Solo con preview</label>
+    </div>
+    <p class="small">Los ajustes vuelven a ordenar y filtrar de verdad; la similitud estricta sube el piso de parecido y explorar admite escenas vecinas.</p>
+  </section>
+  <section id="resultsSection" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="font-size:20px">Canciones similares <span id="recCount" class="chip">0</span></h2>
+      <div><button type="button" id="copyListBtn">Copiar lista</button> <button type="button" id="shareListBtn">Compartir</button></div>
+    </div>
+    <div id="results" class="grid"></div>
+    <p style="text-align:center"><button type="button" id="moreBtn" class="hidden">Mostrar más</button></p>
+  </section>
+  <section id="favsSection" class="hidden"><h2 style="font-size:20px">♥ Favoritas</h2><div id="favs" class="grid"></div></section>
+  <section id="historySection" class="hidden"><h2 style="font-size:20px">Historial</h2><div id="history" class="grid"></div></section>
+</main>
+<div id="player" class="player hidden">
+  <div class="progress"><div id="progressFill"></div></div>
+  <div class="wrap">
+    <img id="playerCover" class="cover" alt="">
+    <div class="grow"><div id="playerTitle" class="title"></div><div id="playerArtist" class="sub"></div></div>
+    <span id="playerTimer" class="small">0:00</span>
+    <button id="playerToggle" class="play" type="button" aria-label="Reproducir o pausar preview">▶</button>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
