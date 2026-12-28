@@ -361,7 +361,7 @@
       neighbors: ['rock', 'dubstep'] },
     regional: { label: 'Regional mexicano / corridos', tempo: [95, 160], f: { energy: .72, danceability: .66, valence: .68, acousticness: .45, speechiness: .06, instrumentalness: .01 },
       genres: ['musica mexicana', 'regional', 'corridos', 'banda', 'norteno'], words: ['corrido', 'banda', 'norteno', 'regional'],
-      queries: ['corridos tumbados', 'regional mexicano', 'corridos belicos', 'banda nortena'],
+      queries: ['regional mexicano', 'banda sinaloense', 'corridos tumbados', 'musica nortena', 'mariachi clasico', 'grupero romantico', 'corridos belicos', 'banda romantica'],
       neighbors: ['latin_pop', 'balada', 'cumbia'] },
     cumbia: { label: 'Cumbia / tropical', tempo: [88, 108], f: { energy: .7, danceability: .8, valence: .72, acousticness: .3, speechiness: .06, instrumentalness: .05 },
       genres: ['cumbia', 'salsa y tropical', 'tropical'], words: ['cumbia', 'salsa', 'bachata'],
@@ -370,7 +370,111 @@
     jazz: { label: 'Jazz / bossa / instrumental', tempo: [80, 140], f: { energy: .5, danceability: .55, valence: .6, acousticness: .6, speechiness: .04, instrumentalness: .55 },
       genres: ['jazz', 'bossa'], words: ['jazz', 'bossa', 'swing'],
       queries: ['jazz instrumental', 'bossa nova', 'jazz latino', 'smooth jazz'],
-      neighbors: ['balada', 'rnb'] }
+      neighbors: ['balada', 'rnb'] },
+    reggae: { label: 'Reggae / dancehall', tempo: [70, 105], f: { energy: .62, danceability: .72, valence: .66, acousticness: .28, speechiness: .09, instrumentalness: .04 },
+      genres: ['reggae', 'dancehall', 'ska'], words: ['reggae', 'dancehall', 'ska', 'dub'],
+      queries: ['reggae en espanol', 'dancehall reggae', 'reggae clasico', 'ska reggae', 'roots reggae', 'reggae latino', 'dancehall jamaica', 'reggae romantico'],
+      neighbors: ['salsa', 'moombahton', 'reggaeton'] },
+    salsa: { label: 'Salsa', tempo: [150, 220, 75, 110], f: { energy: .78, danceability: .82, valence: .74, acousticness: .32, speechiness: .07, instrumentalness: .06 },
+      genres: ['salsa', 'musica tropical', 'tropical'], words: ['salsa', 'salsero', 'timba'],
+      queries: ['salsa romantica', 'salsa clasica', 'salsa puertorriquena', 'salsa colombiana', 'salsa dura', 'timba cubana', 'salsa nueva', 'salsa bailable'],
+      neighbors: ['bachata', 'cumbia', 'reggae'] },
+    bachata: { label: 'Bachata', tempo: [118, 145], f: { energy: .62, danceability: .76, valence: .58, acousticness: .34, speechiness: .06, instrumentalness: .02 },
+      genres: ['bachata', 'musica tropical', 'tropical'], words: ['bachata'],
+      queries: ['bachata romantica', 'bachata dominicana', 'bachata moderna', 'bachata clasica', 'bachata sensual', 'bachata nueva'],
+      neighbors: ['salsa', 'cumbia', 'balada'] },
+    corridos: { label: 'Corridos / tumbados', tempo: [95, 165], f: { energy: .74, danceability: .68, valence: .62, acousticness: .42, speechiness: .08, instrumentalness: .01 },
+      genres: ['corridos', 'musica mexicana', 'regional'], words: ['corrido', 'corridos', 'tumbado', 'belico'],
+      queries: ['corridos tumbados', 'corridos belicos', 'corridos nuevos', 'corridos viejos', 'corridos romanticos', 'corridos de la calle'],
+      neighbors: ['regional', 'norteno', 'banda'] },
+    banda: { label: 'Banda sinaloense', tempo: [110, 175], f: { energy: .8, danceability: .72, valence: .72, acousticness: .38, speechiness: .05, instrumentalness: .03 },
+      genres: ['banda', 'musica mexicana', 'regional'], words: ['banda sinaloense', 'banda'],
+      queries: ['banda sinaloense', 'banda romantica', 'banda nueva', 'banda clasica', 'banda de viento', 'banda para bailar'],
+      neighbors: ['regional', 'norteno', 'mariachi'] },
+    norteno: { label: 'Norteño / grupero', tempo: [100, 170], f: { energy: .72, danceability: .68, valence: .66, acousticness: .45, speechiness: .06, instrumentalness: .02 },
+      genres: ['norteno', 'grupera', 'musica mexicana', 'regional'], words: ['norteno', 'grupero', 'acordeon'],
+      queries: ['musica nortena', 'norteno clasico', 'grupero romantico', 'norteno nuevo', 'cumbias nortenas', 'huapangos nortenos'],
+      neighbors: ['regional', 'corridos', 'banda'] },
+    mariachi: { label: 'Mariachi / ranchera', tempo: [85, 160], f: { energy: .66, danceability: .55, valence: .58, acousticness: .58, speechiness: .05, instrumentalness: .04 },
+      genres: ['mariachi', 'ranchera', 'musica mexicana'], words: ['mariachi', 'ranchera', 'bolero ranchero'],
+      queries: ['mariachi clasico', 'rancheras clasicas', 'mariachi romantico', 'boleros rancheros', 'mariachi nuevo'],
+      neighbors: ['regional', 'balada', 'banda'] },
+    pop: { label: 'Pop', tempo: [92, 128], f: { energy: .7, danceability: .68, valence: .62, acousticness: .2, speechiness: .06, instrumentalness: .01 },
+      genres: ['pop'], words: ['pop'],
+      queries: ['pop hits', 'pop nuevo', 'pop en ingles', 'pop clasico', 'pop romantico', 'pop indie'],
+      neighbors: ['pop_dance', 'latin_pop', 'balada', 'rnb'] },
+    indie: { label: 'Indie / alternativo', tempo: [92, 140], f: { energy: .66, danceability: .58, valence: .52, acousticness: .38, speechiness: .05, instrumentalness: .04 },
+      genres: ['indie', 'alternativa', 'alternative'], words: ['indie', 'alternativo', 'alternative'],
+      queries: ['indie rock', 'indie en espanol', 'alternativo indie', 'indie pop', 'indie nuevo', 'dream pop indie'],
+      neighbors: ['rock', 'pop', 'folk_singer'] },
+    blues: { label: 'Blues', tempo: [70, 125], f: { energy: .62, danceability: .58, valence: .46, acousticness: .48, speechiness: .06, instrumentalness: .12 },
+      genres: ['blues'], words: ['blues'],
+      queries: ['blues clasico', 'blues rock', 'electric blues', 'blues acustico', 'blues nuevo'],
+      neighbors: ['jazz', 'rock', 'rnb'] },
+    country: { label: 'Country', tempo: [85, 135], f: { energy: .68, danceability: .62, valence: .64, acousticness: .42, speechiness: .06, instrumentalness: .02 },
+      genres: ['country'], words: ['country'],
+      queries: ['country hits', 'country nuevo', 'country clasico', 'country romantico', 'americana country'],
+      neighbors: ['folk_singer', 'rock', 'balada'] },
+    folk_singer: { label: 'Folk / cantautor', tempo: [75, 120], f: { energy: .5, danceability: .52, valence: .52, acousticness: .62, speechiness: .06, instrumentalness: .03 },
+      genres: ['folk', 'cantautor', 'singer songwriter'], words: ['folk', 'cantautor', 'acustico'],
+      queries: ['folk acustico', 'cantautor en espanol', 'folk nuevo', 'singer songwriter', 'folk romantico'],
+      neighbors: ['country', 'indie', 'balada'] },
+    classical: { label: 'Clásica / orquestal', tempo: [60, 140], f: { energy: .45, danceability: .35, valence: .5, acousticness: .85, speechiness: .03, instrumentalness: .82 },
+      genres: ['clasica', 'classical', 'opera'], words: ['clasica', 'classical', 'orquesta', 'piano clasico', 'opera'],
+      queries: ['musica clasica piano', 'orquesta clasica', 'classical music', 'piano clasico', 'opera clasica', 'violin clasico'],
+      neighbors: ['instrumental_ambient', 'new_age', 'soundtrack', 'jazz'] },
+    instrumental_ambient: { label: 'Instrumental / ambient', tempo: [65, 115], f: { energy: .38, danceability: .42, valence: .5, acousticness: .55, speechiness: .03, instrumentalness: .85 },
+      genres: ['instrumental', 'ambient', 'new age'], words: ['instrumental', 'ambient', 'relajante'],
+      queries: ['musica instrumental relajante', 'ambient instrumental', 'piano instrumental', 'guitarra instrumental', 'instrumental para estudiar'],
+      neighbors: ['classical', 'new_age', 'lofi', 'soundtrack'] },
+    new_age: { label: 'New age / relajación', tempo: [60, 105], f: { energy: .34, danceability: .38, valence: .56, acousticness: .68, speechiness: .03, instrumentalness: .8 },
+      genres: ['new age'], words: ['new age', 'relajacion', 'meditacion'],
+      queries: ['new age relajante', 'musica de meditacion', 'piano new age', 'relajacion instrumental'],
+      neighbors: ['instrumental_ambient', 'classical'] },
+    soundtrack: { label: 'Soundtrack / cine', tempo: [70, 140], f: { energy: .55, danceability: .45, valence: .5, acousticness: .5, speechiness: .04, instrumentalness: .55 },
+      genres: ['soundtrack', 'banda sonora', 'musicals'], words: ['soundtrack', 'banda sonora', 'score'],
+      queries: ['soundtrack de pelicula', 'banda sonora cine', 'film score', 'musica de peliculas', 'soundtrack anime'],
+      neighbors: ['classical', 'pop', 'rock'] },
+    funk_disco: { label: 'Funk / disco', tempo: [100, 130], f: { energy: .8, danceability: .84, valence: .72, acousticness: .18, speechiness: .08, instrumentalness: .08 },
+      genres: ['funk', 'disco', 'r&b soul'], words: ['funk', 'disco'],
+      queries: ['funk clasico', 'disco funk', 'funk nuevo', 'disco 70s', 'nu disco funk'],
+      neighbors: ['rnb', 'pop_dance', 'house'] },
+    techno_trance: { label: 'Techno / trance', tempo: [124, 142], f: { energy: .9, danceability: .68, valence: .42, acousticness: .04, speechiness: .04, instrumentalness: .5 },
+      genres: ['techno', 'trance', 'electronica', 'dance'], words: ['techno', 'trance', 'psytrance'],
+      queries: ['techno melodic', 'trance clasico', 'psytrance', 'techno nuevo', 'uplifting trance', 'hard techno'],
+      neighbors: ['house', 'hardstyle', 'drum_bass'] },
+    drum_bass: { label: 'Drum and bass / jungle', tempo: [160, 180, 80, 90], f: { energy: .9, danceability: .66, valence: .45, acousticness: .06, speechiness: .06, instrumentalness: .35 },
+      genres: ['drum and bass', 'jungle', 'electronica', 'dance'], words: ['drum and bass', 'jungle', 'dnb'],
+      queries: ['drum and bass', 'liquid drum and bass', 'jungle dnb', 'neurofunk drum bass', 'dnb nuevo'],
+      neighbors: ['dubstep', 'techno_trance'] },
+    kpop: { label: 'K-pop', tempo: [95, 135], f: { energy: .78, danceability: .76, valence: .68, acousticness: .12, speechiness: .1, instrumentalness: .01 },
+      genres: ['k pop', 'pop'], words: ['k pop', 'kpop'],
+      queries: ['k pop hits', 'kpop nuevo', 'k pop romantico', 'kpop dance'],
+      neighbors: ['pop_dance', 'pop', 'rap'] },
+    afrobeat: { label: 'Afrobeat / afropop', tempo: [95, 120], f: { energy: .74, danceability: .84, valence: .7, acousticness: .16, speechiness: .1, instrumentalness: .03 },
+      genres: ['afrobeat', 'afropop', 'world'], words: ['afrobeat', 'afropop', 'amapiano'],
+      queries: ['afrobeat hits', 'afropop nuevo', 'amapiano afrobeat', 'afrobeat romantico'],
+      neighbors: ['reggae', 'pop_dance', 'rnb'] },
+    lofi: { label: 'Lo-fi / chillhop', tempo: [70, 100], f: { energy: .42, danceability: .62, valence: .52, acousticness: .45, speechiness: .05, instrumentalness: .65 },
+      genres: ['lo fi', 'instrumental', 'hip hop'], words: ['lo fi', 'lofi', 'chillhop'],
+      queries: ['lofi hip hop', 'lo fi chill', 'chillhop instrumental', 'lofi para estudiar'],
+      neighbors: ['instrumental_ambient', 'rnb', 'jazz'] },
+    christian: { label: 'Cristiana / gospel', tempo: [75, 125], f: { energy: .58, danceability: .55, valence: .68, acousticness: .4, speechiness: .05, instrumentalness: .03 },
+      genres: ['cristiana', 'gospel', 'christian'], words: ['cristiana', 'gospel', 'alabanza', 'adoracion'],
+      queries: ['musica cristiana', 'alabanza y adoracion', 'gospel cristiano', 'cristiana romantica'],
+      neighbors: ['balada', 'pop', 'rock'] },
+    world: { label: 'World / folclórica', tempo: [80, 135], f: { energy: .62, danceability: .64, valence: .62, acousticness: .55, speechiness: .06, instrumentalness: .12 },
+      genres: ['world', 'folclorica', 'worldwide'], words: ['world music', 'folclorica', 'folklore'],
+      queries: ['world music', 'musica folclorica', 'folklore latinoamericano', 'musica del mundo'],
+      neighbors: ['folk_singer', 'reggae', 'cumbia'] },
+    anime: { label: 'Anime', tempo: [95, 160], f: { energy: .78, danceability: .62, valence: .62, acousticness: .2, speechiness: .07, instrumentalness: .08 },
+      genres: ['anime', 'j pop'], words: ['anime', 'opening anime'],
+      queries: ['anime opening', 'musica anime', 'anime ending', 'j pop anime'],
+      neighbors: ['pop_dance', 'pop', 'rock', 'soundtrack'] },
+    industrial: { label: 'Industrial / EBM', tempo: [110, 150], f: { energy: .9, danceability: .58, valence: .28, acousticness: .06, speechiness: .08, instrumentalness: .3 },
+      genres: ['industrial', 'electronica'], words: ['industrial', 'ebm'],
+      queries: ['industrial metal', 'ebm industrial', 'industrial nuevo', 'dark electro industrial'],
+      neighbors: ['metal', 'techno_trance', 'dubstep'] }
   };
   /* Consultas Deezer: artista o género solo (multi-palabra devuelve 0).
      Deezer trae ISRC + rank + preview: features en lote por ISRC. */
@@ -395,7 +499,33 @@
     metal: ['heavy metal', 'metalcore', 'Metallica', 'Megadeth', 'Slipknot', 'Judas Priest', 'Iron Maiden', 'Pantera'],
     regional: ['corridos tumbados', 'regional mexicano', 'banda', 'Natanael Cano', 'Fuerza Regida', 'Peso Pluma', 'Junior H', 'Grupo Frontera'],
     cumbia: ['cumbia', 'cumbia sonidera'],
-    jazz: ['jazz', 'bossa nova']
+    jazz: ['jazz', 'bossa nova'],
+    reggae: ['reggae', 'dancehall', 'Bob Marley', 'Sean Paul', 'Cultura Profetica'],
+    salsa: ['salsa', 'Marc Anthony', 'Gilberto Santa Rosa', 'Victor Manuelle', 'Grupo Niche'],
+    bachata: ['bachata', 'Romeo Santos', 'Prince Royce', 'Aventura'],
+    corridos: ['corridos tumbados', 'Natanael Cano', 'Junior H', 'Fuerza Regida'],
+    banda: ['banda sinaloense', 'Banda MS', 'La Arrolladora', 'Banda El Recodo'],
+    norteno: ['musica nortena', 'Los Tigres del Norte', 'Intocable', 'Duelo'],
+    mariachi: ['mariachi', 'Vicente Fernandez', 'Alejandro Fernandez', 'Pedro Infante'],
+    pop: ['pop', 'Taylor Swift', 'Dua Lipa', 'Ed Sheeran'],
+    indie: ['indie', 'Arctic Monkeys', 'The Strokes', 'Zoé'],
+    blues: ['blues', 'B.B. King', 'Stevie Ray Vaughan', 'Eric Clapton'],
+    country: ['country', 'Luke Combs', 'Morgan Wallen', 'Johnny Cash'],
+    folk_singer: ['folk', 'Silvio Rodriguez', 'Bob Dylan', 'Natalia Lafourcade'],
+    classical: ['classical', 'Ludovico Einaudi', 'Beethoven', 'Chopin'],
+    instrumental_ambient: ['instrumental', 'ambient', 'piano instrumental'],
+    new_age: ['new age', 'Enya', 'Yanni'],
+    soundtrack: ['soundtrack', 'Hans Zimmer', 'John Williams'],
+    funk_disco: ['funk', 'disco', 'Earth Wind & Fire', 'Bruno Mars'],
+    techno_trance: ['techno', 'trance', 'Armin van Buuren', 'Charlotte de Witte'],
+    drum_bass: ['drum and bass', 'Sub Focus', 'Netsky', 'Pendulum'],
+    kpop: ['k pop', 'BTS', 'BLACKPINK', 'TWICE'],
+    afrobeat: ['afrobeat', 'Burna Boy', 'Wizkid', 'Rema'],
+    lofi: ['lofi', 'lo fi', 'chillhop'],
+    christian: ['musica cristiana', 'Marcos Witt', 'Hillsong'],
+    world: ['world music', 'folklore', 'Manu Chao'],
+    anime: ['anime', 'opening anime', 'LiSA'],
+    industrial: ['industrial', 'Rammstein', 'Nine Inch Nails']
   };
   Object.keys(DZ_QUERIES).forEach(function (k) { if (SCENES[k]) SCENES[k].dzQueries = DZ_QUERIES[k]; });
   var FEATS = ['energy', 'danceability', 'valence', 'acousticness', 'speechiness', 'instrumentalness'];
@@ -408,43 +538,110 @@
     progressive_house: 'electronic', house: 'electronic', dutch_house: 'electronic', phonk: 'phonk',
     trap_latino: 'latin_urban', rap: 'hiphop', latin_pop: 'latin_pop', pop_dance: 'pop',
     rnb: 'pop', balada: 'pop', rock: 'guitar', metal: 'guitar', regional: 'regional',
-    cumbia: 'tropical', jazz: 'jazz' };
+    cumbia: 'tropical', jazz: 'jazz', reggae: 'tropical', salsa: 'tropical',
+    bachata: 'tropical', corridos: 'regional', banda: 'regional', norteno: 'regional',
+    mariachi: 'regional', pop: 'pop', indie: 'guitar', blues: 'jazz', country: 'country',
+    folk_singer: 'country', classical: 'classical', instrumental_ambient: 'classical',
+    new_age: 'classical', soundtrack: 'classical', funk_disco: 'pop',
+    techno_trance: 'electronic', drum_bass: 'electronic', kpop: 'pop',
+    afrobeat: 'tropical', lofi: 'jazz', christian: 'pop', world: 'world',
+    anime: 'pop', industrial: 'electronic' };
+  /* Rama padre de cada subgénero: fallback escalonado SOLO dentro de la
+     rama (subgénero exacto -> padre -> familia). Nunca un género
+     incompatible: reggaetón jamás cae a pop latino/balada. */
+  var BRANCH_PARENTS = {
+    reggaeton: ['trap_latino', 'moombahton', 'reggae'],
+    trap_latino: ['reggaeton', 'rap'], moombahton: ['reggaeton', 'house', 'reggae'],
+    big_room: ['dutch_house', 'progressive_house', 'house'],
+    dutch_house: ['big_room', 'progressive_house', 'house'],
+    progressive_house: ['house', 'big_room', 'pop_dance'],
+    house: ['progressive_house', 'techno_trance', 'pop_dance', 'funk_disco'],
+    dubstep: ['trap', 'drum_bass', 'hardstyle'],
+    trap: ['dubstep', 'phonk', 'trap_latino', 'rap'],
+    hardstyle: ['big_room', 'techno_trance', 'dubstep'],
+    drum_bass: ['dubstep', 'techno_trance'],
+    techno_trance: ['house', 'hardstyle', 'drum_bass', 'industrial'],
+    phonk: ['trap', 'rap'], rap: ['trap_latino', 'phonk', 'rnb'],
+    latin_pop: ['pop', 'pop_dance', 'balada'],
+    pop_dance: ['pop', 'latin_pop', 'house', 'rnb', 'kpop'],
+    pop: ['pop_dance', 'latin_pop', 'balada', 'rnb', 'indie'],
+    rnb: ['pop', 'rap', 'balada', 'funk_disco'],
+    balada: ['latin_pop', 'pop', 'folk_singer', 'rnb'],
+    rock: ['indie', 'metal', 'blues'], indie: ['rock', 'pop', 'folk_singer'],
+    metal: ['rock', 'industrial'], industrial: ['metal', 'techno_trance', 'dubstep'],
+    regional: ['corridos', 'banda', 'norteno', 'mariachi', 'cumbia'],
+    corridos: ['regional', 'norteno', 'banda'],
+    banda: ['regional', 'norteno', 'mariachi'],
+    norteno: ['regional', 'corridos', 'banda'],
+    mariachi: ['regional', 'balada', 'banda'],
+    cumbia: ['salsa', 'bachata', 'regional', 'norteno'],
+    salsa: ['bachata', 'cumbia', 'reggae'], bachata: ['salsa', 'cumbia', 'balada'],
+    reggae: ['salsa', 'moombahton', 'reggaeton', 'afrobeat'],
+    jazz: ['blues', 'rnb', 'classical', 'instrumental_ambient'],
+    blues: ['jazz', 'rock', 'rnb'], country: ['folk_singer', 'rock', 'balada'],
+    folk_singer: ['country', 'indie', 'balada', 'world'],
+    classical: ['instrumental_ambient', 'new_age', 'soundtrack', 'jazz'],
+    instrumental_ambient: ['classical', 'new_age', 'lofi', 'soundtrack'],
+    new_age: ['instrumental_ambient', 'classical'],
+    soundtrack: ['classical', 'pop', 'rock', 'anime'],
+    funk_disco: ['rnb', 'pop_dance', 'house'], kpop: ['pop_dance', 'pop', 'rap'],
+    afrobeat: ['reggae', 'pop_dance', 'rnb'], lofi: ['instrumental_ambient', 'rnb', 'jazz'],
+    christian: ['balada', 'pop', 'rock'], world: ['folk_singer', 'reggae', 'cumbia'],
+    anime: ['pop_dance', 'pop', 'rock', 'soundtrack']
+  };
+  Object.keys(BRANCH_PARENTS).forEach(function (k) {
+    if (SCENES[k]) SCENES[k].neighbors = BRANCH_PARENTS[k];
+  });
   var FAMILY_COMPAT = {
     electronic: ['electronic', 'phonk', 'pop', 'latin_urban', 'hiphop'],
     phonk: ['phonk', 'electronic', 'hiphop'],
     latin_urban: ['latin_urban', 'latin_pop', 'electronic', 'hiphop', 'tropical'],
     hiphop: ['hiphop', 'latin_urban', 'electronic', 'phonk', 'pop'],
     latin_pop: ['latin_pop', 'latin_urban', 'pop', 'tropical', 'regional'],
-    pop: ['pop', 'latin_pop', 'electronic', 'guitar', 'jazz'],
-    guitar: ['guitar', 'pop'],
+    pop: ['pop', 'latin_pop', 'electronic', 'guitar', 'jazz', 'country', 'classical'],
+    guitar: ['guitar', 'pop', 'country', 'jazz', 'electronic'],
     regional: ['regional', 'tropical', 'latin_pop'],
-    tropical: ['tropical', 'regional', 'latin_pop', 'latin_urban'],
-    jazz: ['jazz', 'pop']
+    tropical: ['tropical', 'regional', 'latin_pop', 'latin_urban', 'world'],
+    jazz: ['jazz', 'pop', 'classical', 'guitar'],
+    country: ['country', 'guitar', 'pop', 'world'],
+    classical: ['classical', 'jazz', 'pop'],
+    world: ['world', 'country', 'tropical', 'jazz']
   };
   function familyCompat(a, b) {
     if (!a || !b) return true;
     return (FAMILY_COMPAT[a] || []).indexOf(b) >= 0;
   }
   /* Género de catálogo (iTunes ES/EN) -> mundo. Orden importa. */
+  function genreNorm(genre) {
+    var g = norm(genre || '');
+    g = g.replace(/\br y b\b/g, 'rnb').replace(/\brnb\b/g, 'rnb')
+      .replace(/hip hop rap/g, 'hip hop').replace(/latin rap/g, 'trap latino')
+      .replace(/rock y alternativo/g, 'rock alternativo')
+      .replace(/jungle drum n bass/g, 'drum and bass')
+      .replace(/musica tropical/g, 'tropical').replace(/salsa y tropical/g, 'tropical')
+      .replace(/fitness workout/g, 'dance').replace(/childrens music/g, 'pop')
+      .replace(/christian gospel/g, 'cristiana').replace(/singer songwriter/g, 'cantautor');
+    return g;
+  }
   function genreFamily(genre) {
-    var g = ' ' + norm(genre || '') + ' ';
+    var g = ' ' + genreNorm(genre) + ' ';
     if (!g.trim()) return null;
     if (/musica mexicana|regional mexican|corridos|banda|norteno|mariachi|ranchera|sinaloense|grupera/.test(g)) return 'regional';
-    if (/cumbia|salsa|bachata|merengue|tropical|vallenato/.test(g)) return 'tropical';
+    if (/cumbia|salsa|bachata|merengue|tropical|vallenato|reggae|dancehall|afrobeat/.test(g)) return 'tropical';
     if (/urbano latino|reggaeton|dembow/.test(g)) return 'latin_urban';
     if (/pop latino|latin pop/.test(g)) return 'latin_pop';
     if (/\bmetal\b|hard rock|punk|grunge/.test(g)) return 'guitar';
     if (/\brock\b|alternativ|indie/.test(g)) return 'guitar';
     if (/hip hop|\brap\b/.test(g)) return 'hiphop';
-    if (/\bfunk\b/.test(g)) return 'hiphop';
     if (/\bdance\b|electronica|electronic|\bedm\b|\bhouse\b|techno|trance|dubstep|drum and bass/.test(g)) return 'electronic';
-    if (/r&b|\bsoul\b/.test(g)) return 'pop';
-    if (/\bjazz\b|bossa|blues/.test(g)) return 'jazz';
+    if (/\brnb\b|\bsoul\b|\bfunk\b|\bdisco\b/.test(g)) return 'pop';
+    if (/\bjazz\b|bossa|blues|lo fi/.test(g)) return 'jazz';
     if (/balada|cantautor|romantica/.test(g)) return 'pop';
     if (/\blatin\b|latino/.test(g)) return 'latin_pop';
     if (/\bpop\b/.test(g)) return 'pop';
-    if (/country|folk/.test(g)) return 'guitar';
-    if (/clasica|classical/.test(g)) return 'jazz';
+    if (/country|folk|cantautor/.test(g)) return 'country';
+    if (/clasica|classical|opera|instrumental|ambient|new age|soundtrack|banda sonora/.test(g)) return 'classical';
+    if (/world|folclor/.test(g)) return 'world';
     return null;
   }
   /* Taxonomía estricta del género de catálogo.
@@ -456,39 +653,69 @@
      específico clasifica; Dance/Pop/Hip-Hop/Latino son genéricos y
      exigen audio-features que confirmen el subgénero. */
   function exactSceneForGenre(genre) {
-    var g = norm(genre || '');
+    var g = genreNorm(genre);
     if (!g) return null;
     if (/\b(reggaeton|dembow)\b/.test(g)) return 'reggaeton';
-    if (/\b(reggae|dancehall|ska)\b/.test(g)) return 'reggae';
     if (/trap latino|latin trap/.test(g)) return 'trap_latino';
     if (/pop latino|latin pop/.test(g)) return 'latin_pop';
-    if (/\b(balada|cantautor|romantica)\b/.test(g)) return 'balada';
-    if (/musica mexicana|regional mexican|\b(corridos|banda|norteno|mariachi|ranchera|grupera)\b/.test(g)) return 'regional';
-    if (/\b(cumbia|salsa|bachata|merengue|vallenato)\b/.test(g)) return 'cumbia';
+    if (/\b(reggae|dancehall|ska)\b/.test(g)) return 'reggae';
+    if (/\bsalsa\b/.test(g)) return 'salsa';
+    if (/\bbachata\b/.test(g)) return 'bachata';
+    if (/\bcumbia\b/.test(g)) return 'cumbia';
+    if (/\b(merengue|vallenato)\b/.test(g)) return 'salsa';
+    if (/\bcorridos\b/.test(g)) return 'corridos';
+    if (/\bbanda\b/.test(g) && !/banda sonora/.test(g)) return 'banda';
+    if (/\b(norteno|grupera|grupero)\b/.test(g)) return 'norteno';
+    if (/\b(mariachi|ranchera)\b/.test(g)) return 'mariachi';
+    if (/\b(balada|romantica)\b/.test(g)) return 'balada';
     if (/\b(metal|metalcore|hard rock)\b/.test(g)) return 'metal';
-    if (/\b(rock|alternativa|alternative|indie|punk|grunge)\b/.test(g)) return 'rock';
-    if (/\b(jazz|bossa|blues)\b/.test(g)) return 'jazz';
-    if (/r&b|\bsoul\b/.test(g)) return 'rnb';
+    if (/\bindustrial\b/.test(g)) return 'industrial';
+    if (/\b(indie|alternativa|alternative)\b/.test(g)) return 'indie';
+    if (/\b(rock|punk|grunge)\b/.test(g)) return 'rock';
+    if (/\bblues\b/.test(g)) return 'blues';
+    if (/\b(jazz|bossa)\b/.test(g)) return 'jazz';
+    if (/\brnb\b|\bsoul\b/.test(g)) return 'rnb';
+    if (/\b(funk|disco)\b/.test(g)) return 'funk_disco';
     if (/\bphonk\b/.test(g)) return 'phonk';
     if (/\b(hardstyle|rawstyle)\b/.test(g)) return 'hardstyle';
     if (/\b(dubstep|riddim)\b/.test(g)) return 'dubstep';
+    if (/drum and bass|\bjungle\b/.test(g)) return 'drum_bass';
     if (/big room/.test(g)) return 'big_room';
     if (/dutch house/.test(g)) return 'dutch_house';
     if (/progressive house|melodic house/.test(g)) return 'progressive_house';
     if (/tech house|deep house/.test(g)) return 'house';
+    if (/\b(techno|trance|psytrance)\b/.test(g)) return 'techno_trance';
     if (/\bmoombahton\b/.test(g)) return 'moombahton';
     if (/\btrap\b/.test(g)) return 'trap';
+    if (/\bcountry\b/.test(g)) return 'country';
+    if (/\b(folk|cantautor)\b/.test(g)) return 'folk_singer';
+    if (/\b(clasica|classical|opera)\b/.test(g)) return 'classical';
+    if (/new age/.test(g)) return 'new_age';
+    if (/\b(ambient|instrumental)\b/.test(g)) return 'instrumental_ambient';
+    if (/soundtrack|banda sonora|musicals/.test(g)) return 'soundtrack';
+    if (/k pop|kpop/.test(g)) return 'kpop';
+    if (/mandopop|cantopop|hk pop|childrens|holiday|christmas/.test(g)) return 'pop';
+    if (/\bcccm\b|ccm/.test(g)) return 'christian';
+    if (/dangdut|bollywood|brazilian|sertanejo|forro|islamic|afrikaans/.test(g)) return 'world';
+    if (/afro beat|afrobeat/.test(g)) return 'afrobeat';
+    if (/\bsoca\b/.test(g)) return 'reggae';
+    if (/\b(afrobeat|afropop|amapiano)\b/.test(g)) return 'afrobeat';
+    if (/lo fi|lofi|chillhop/.test(g)) return 'lofi';
+    if (/\b(cristiana|gospel|christian)\b/.test(g)) return 'christian';
+    if (/\banime\b|j pop/.test(g)) return 'anime';
+    if (/\bworld\b|folclor/.test(g)) return 'world';
     return null;
   }
   function genericGenreKind(genre) {
-    var g = norm(genre || '');
+    var g = genreNorm(genre);
     if (!g) return null;
     if (/urbano latino|latin urban/.test(g)) return 'urban_latin';
-    if (/\b(dance|electronica|electronic|edm|house|techno|trance)\b/.test(g)) return 'electronic';
-    if (/hip hop|\brap\b|\bfunk\b/.test(g)) return 'hiphop';
-    if (/\b(pop|k pop)\b/.test(g)) return 'pop';
+    if (/musica mexicana|regional mexican/.test(g)) return 'regional_generic';
+    if (/\btropical\b/.test(g)) return 'tropical';
+    if (/\b(dance|electronica|electronic|edm|house)\b/.test(g)) return 'electronic';
+    if (/hip hop|\brap\b/.test(g)) return 'hiphop';
+    if (/\bpop\b/.test(g)) return 'pop';
     if (/\b(latino|latin|latina)\b/.test(g)) return 'latin';
-    if (/salsa y tropical|\btropical\b/.test(g)) return 'tropical';
     return 'other';
   }
   function genreWeight(sceneKey, genre) {
@@ -504,23 +731,32 @@
     }
     if (kind === 'electronic') {
       var ew = { big_room: 18, dubstep: 18, hardstyle: 18, dutch_house: 16,
-        progressive_house: 16, house: 15, moombahton: 14, trap: 14, phonk: 4 };
+        progressive_house: 16, house: 15, moombahton: 14, trap: 14, phonk: 4,
+        techno_trance: 16, drum_bass: 16, industrial: 12, funk_disco: 8, pop_dance: 8 };
       return ew[sceneKey] || 0;
     }
     if (kind === 'hiphop') {
-      var hw = { rap: 22, phonk: 18, trap_latino: 16, trap: 14 };
+      var hw = { rap: 22, phonk: 18, trap_latino: 16, trap: 14, lofi: 10, rnb: 6 };
       return hw[sceneKey] || 0;
     }
     if (kind === 'pop') {
-      var pw = { pop_dance: 16, balada: 12, latin_pop: 8, rnb: 8 };
+      var pw = { pop: 20, pop_dance: 16, balada: 12, latin_pop: 10, rnb: 10, kpop: 10, indie: 8, christian: 8, anime: 8 };
       return pw[sceneKey] || 0;
     }
     if (kind === 'latin') {
       /* Solo idioma/mercado: pista débil y ambigua, jamás decisiva. */
-      var lw = { latin_pop: 7, reggaeton: 5, trap_latino: 5, cumbia: 5, balada: 4, regional: 4 };
+      var lw = { latin_pop: 9, reggaeton: 5, trap_latino: 5, cumbia: 6, salsa: 6, bachata: 6, balada: 5, regional: 5, corridos: 4, banda: 4 };
       return lw[sceneKey] || 0;
     }
-    if (kind === 'tropical') return sceneKey === 'cumbia' ? 18 : 0;
+    if (kind === 'tropical') {
+      var tw = { salsa: 18, cumbia: 18, bachata: 16, reggae: 8 };
+      return tw[sceneKey] || 0;
+    }
+    if (kind === 'regional_generic') {
+      var rw = { regional: 22, corridos: 18, banda: 18, norteno: 18, mariachi: 16, cumbia: 8 };
+      return rw[sceneKey] || 0;
+    }
+    if (kind === 'electronic') return 0;
     return 0;
   }
 
@@ -609,7 +845,8 @@
            poco acústico/instrumental. Eso separa reggaetón de pop
            latino/balada aunque el catálogo diga solo "Latino" o el
            artista también haga pop. Sin ese pulso, no hay reggaetón. */
-        var dembowPulse = features.tempo >= 80 && features.tempo <= 112 &&
+        var dembowTempo = (features.tempo >= 160 && features.tempo <= 224) ? features.tempo / 2 : features.tempo;
+        var dembowPulse = dembowTempo >= 80 && dembowTempo <= 112 &&
           features.danceability >= 0.70 && features.energy >= 0.52 &&
           features.acousticness <= 0.38 && features.instrumentalness <= 0.10 &&
           features.speechiness >= 0.04;
@@ -662,12 +899,56 @@
         if (features.tempo >= 148 && features.tempo <= 162 && features.energy >= 0.93 && key === 'hardstyle') score += 14;
         if (features.tempo >= 148 && key === 'dubstep') score -= 8;
       }
+      if (features) {
+        /* Escenas que el audio solo no prueba: sin género catalogado o
+           hint de su consulta, no se inventan (una reggaetón vocal no
+           es K-pop por parecerse el centroide). */
+        if (['kpop', 'anime', 'christian', 'soundtrack', 'world', 'classical', 'new_age'].indexOf(key) >= 0 &&
+            exactGenreScene !== key && track._hint !== key &&
+            genreWeight(key, track.genre) < 14) score -= 30;
+        /* Tropical: el tempo real separa salsa/bachata/cumbia aunque
+           iTunes solo diga Música tropical. */
+        if (genreKind === 'tropical' || ['salsa', 'bachata', 'cumbia'].indexOf(exactGenreScene) >= 0) {
+          if (features.tempo >= 150) {
+            if (key === 'salsa') score += 26;
+            else if (key === 'cumbia' || key === 'bachata') score -= 18;
+          } else if (features.tempo >= 115 && features.tempo < 150) {
+            if (key === 'bachata') score += 22;
+            else if (key === 'salsa') score -= 8;
+            else if (key === 'cumbia') score -= 12;
+          } else if (features.tempo >= 80 && features.tempo < 115) {
+            if (key === 'cumbia') score += 14;
+            else if (key === 'salsa') score += 4;
+            else if (key === 'bachata') score -= 10;
+          }
+        }
+        /* Regional genérico: corridos tumbados hablan más y suenan
+           menos acústicos que banda/mariachi. */
+        if (genreKind === 'regional_generic') {
+          if (features.speechiness >= 0.07 && features.acousticness <= 0.55 && key === 'corridos') score += 12;
+          if (features.energy >= 0.78 && features.danceability >= 0.68 && key === 'banda') score += 10;
+          if (features.acousticness >= 0.55 && key === 'mariachi') score += 10;
+        }
+      }
+      /* Género genérico sin features: default de la rama (Urbano latino
+         de catálogo es mayormente reggaetón; Dance sin medir cae a house,
+         nunca a dubstep por energía imaginada). El hint de la consulta
+         del subgénero desempata encima de este default. */
+      if (!features && !exactGenreScene && !track._hint) {
+        if (genreKind === 'urban_latin' && key === 'reggaeton') score += 5;
+        if (genreKind === 'electronic' && key === 'house') score += 5;
+        if (genreKind === 'latin' && key === 'latin_pop') score += 5;
+        if (genreKind === 'tropical' && key === 'cumbia') score += 4;
+        if (genreKind === 'regional_generic' && key === 'regional') score += 6;
+        if (genreKind === 'pop' && key === 'pop') score += 5;
+        if (genreKind === 'hiphop' && key === 'rap') score += 5;
+      }
       /* Procedencia de consulta: solo pista débil. Venir de buscar
          "reggaeton" NO convierte una canción en reggaetón; antes el
          +16 volteaba pop latino a reggaetón. Un género específico
          incompatible manda sobre la procedencia y sobre el idioma. */
       if (exactGenreScene && exactGenreScene !== key) score -= 30;
-      else if (track._hint) score += (track._hint === key ? 6 : -2);
+      else if (track._hint) score += (track._hint === key ? 9 : -2);
       var gw = genreWeight(key, track.genre);
       if (gw) { score += gw; if (gw >= 14) why.push('género del track: ' + track.genre); }
       else if (gFam && familyCompat(SCENE_FAMILY[key], gFam)) score += 5;
@@ -678,7 +959,7 @@
       s.words.forEach(function (w) {
         if (text.indexOf(' ' + norm(w)) >= 0 || text.indexOf(norm(w) + ' ') >= 0) {
           wordScore += 13; why.push('señal en el título/álbum: «' + w + '»');
-          if (/phonk|dubstep|hardstyle|reggaeton|dembow|perreo|cumbia|corrido|metal|moombahton|big room|house|jazz|bossa|balada|trap latino/.test(norm(w))) hasSignal = true;
+          if (/phonk|dubstep|hardstyle|reggaeton|dembow|perreo|cumbia|corrido|metal|moombahton|big room|house|jazz|bossa|balada|trap latino|salsa|bachata|banda|mariachi|reggae|techno|trance|drum and bass|classical|clasica|country|funk|disco|anime|k pop|afrobeat|lo fi|industrial|blues|folk/.test(norm(w))) hasSignal = true;
         }
       });
       score += Math.min(wordScore, 16);
@@ -686,8 +967,24 @@
     }).sort(function (a, b) { return b.score - a.score; });
     var top = scored[0], second = scored[1];
     if (!hasSignal || top.score <= 0) {
-      /* Sin género, sin features y sin señales: NO inventar escena
-         (antes caía a la primera de la lista: reggaetón). */
+      /* Sin features: el género catalogado de LA CANCIÓN sí clasifica.
+         Solo si no hay género ni señal alguna queda unknown, y aun así
+         recommend() busca por artista/ReccoBeats y filtra por género
+         de las candidatas, nunca devuelve vacío por esto. */
+      var fb = exactGenreScene && SCENES[exactGenreScene] ? exactGenreScene :
+        genreKind === 'urban_latin' ? 'reggaeton' :
+        genreKind === 'electronic' ? 'house' :
+        genreKind === 'latin' ? 'latin_pop' :
+        genreKind === 'tropical' ? 'cumbia' :
+        genreKind === 'regional_generic' ? 'regional' :
+        genreKind === 'pop' ? 'pop' :
+        genreKind === 'hiphop' ? 'rap' : null;
+      if (fb && SCENES[fb]) {
+        return { scene: fb, label: SCENES[fb].label, confidence: 'baja',
+          why: ['género de catálogo: ' + (track.genre || '')], margin: 0,
+          exactGenreScene: exactGenreScene, genreKind: genreKind,
+          alternatives: [], neighbors: SCENES[fb].neighbors || [] };
+      }
       return { scene: 'unknown', label: 'Mundo por confirmar', confidence: 'baja', why: [],
         margin: 0, alternatives: [], neighbors: [] };
     }
@@ -783,7 +1080,7 @@
        porque iTunes rechaza output con 400 (verificado). */
     var url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(term) +
       '&media=music&entity=song&limit=' + (limit || 25);
-    return jsonp(url, 3000).then(function (j) {
+    return jsonp(url, 6500).then(function (j) {
       if (!j || !Array.isArray(j.results)) throw new Error('respuesta rara');
       return j.results.map(fromItunes);
     });
@@ -802,10 +1099,10 @@
   function reccoSearch(title, artist) {
     var url = 'https://api.reccobeats.com/v1/track/search?searchText=' + encodeURIComponent(baseTitle(title) || title) +
       '&artist=' + encodeURIComponent(splitArtists(artist)[0] || artist || '') + '&size=5';
-    return fetchJson(url, 6500).then(function (j) { return j.content || []; }).catch(function () { return []; });
+    return fetchJson(url, 8500).then(function (j) { return j.content || []; }).catch(function () { return []; });
   }
   function reccoFeatures(id) {
-    return fetchJson('https://api.reccobeats.com/v1/track/' + id + '/audio-features', 2500)
+    return fetchJson('https://api.reccobeats.com/v1/track/' + id + '/audio-features', 4500)
       .catch(function () { return null; });
   }
   function reccoRecommend(seedId, size) {
@@ -824,7 +1121,7 @@
     var qs = (typeof URLSearchParams !== 'undefined')
       ? new URLSearchParams(params || {}).toString()
       : Object.keys(params || {}).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
-    return fetchJsonpV6('https://api.deezer.com' + path + '?' + qs, 3000)
+    return fetchJsonpV6('https://api.deezer.com' + path + '?' + qs, 6000)
       .then(function (d) { return d && !d.error ? d : null; });
   }
   /* ReccoBeats por fetch: verificado con Origin: null, refleja CORS
@@ -919,23 +1216,61 @@
           else if (--pending === 0) resolve(null);
         }).catch(function () { if (!done && --pending === 0) resolve(null); });
       });
-      setTimeout(function () { if (!done) { done = true; resolve(null); } }, 3800);
+      setTimeout(function () { if (!done) { done = true; resolve(null); } }, exactSceneForGenre(track.genre) ? 3800 : 12000);
     });
     return Promise.all([enrichP, featP]).then(function (r) {
       var p = { track: track, features: r[1], reccoId: track.reccoId || null,
         popularity: track.popularity };
       p.classification = classify(track, p.features);
+      /* Subgénero dentro de género genérico de catálogo (Música
+         Mexicana / tropical): votar con palabras exactas del álbum y
+         del catálogo del artista, no con su género típico a secas. */
+      var amb = ['regional', 'cumbia', 'salsa', 'bachata', 'corridos', 'banda', 'norteno', 'mariachi'];
+      if (amb.indexOf(p.classification.scene) >= 0 && p.classification.margin < 16) {
+        return itunes(splitArtists(track.artist)[0], 25).then(function (list) {
+          var votes = {}, textAll = norm(track.title + ' ' + (track.album || '') + ' ' + track.artist);
+          (list || []).forEach(function (t) {
+            textAll += ' ' + norm(t.title + ' ' + (t.album || ''));
+          });
+          [['corridos', /\bcorrido/], ['banda', /\bbanda\b/], ['norteno', /\bnorteno\b/],
+           ['mariachi', /\b(mariachi|ranchera)\b/], ['salsa', /\bsalsa\b/],
+           ['bachata', /\bbachata\b/], ['cumbia', /\bcumbia\b/]].forEach(function (pair) {
+            var m = textAll.match(new RegExp(pair[1].source, 'g'));
+            votes[pair[0]] = m ? m.length : 0;
+          });
+          var best = Object.keys(votes).sort(function (a, b) { return votes[b] - votes[a]; })[0];
+          if (best && (votes[best] >= 3 || (votes[best] >= 2 && norm(track.artist).indexOf(best) >= 0) || (best === 'banda' && /\bbanda\b/.test(norm(track.artist)))) && SCENES[best]) {
+            p.classification = { scene: best, label: SCENES[best].label,
+              confidence: 'media', why: ['subgénero en el catálogo: ' + best],
+              margin: p.classification.margin, alternatives: p.classification.alternatives,
+              neighbors: SCENES[best].neighbors || [] };
+          }
+          p.mood = moodLabel(p.features);
+          profileCache[key] = p;
+          return p;
+        }).catch(function () {
+          p.mood = moodLabel(p.features); profileCache[key] = p; return p;
+        });
+      }
       p.mood = moodLabel(p.features);
       profileCache[key] = p;
       return p;
     });
   }
 
+  function popOf(t) {
+    if (typeof t.popularity === 'number') return t.popularity;
+    /* iTunes no da popularidad: la posición en la consulta es proxy
+       (arriba = más conocida). Así la mezcla poco/conocidas funciona
+       también sin Deezer/ReccoBeats. */
+    var pos = (typeof t._pos === 'number') ? t._pos : 30;
+    return pos < 4 ? 66 : pos < 12 ? 57 : pos < 30 ? 47 : pos < 60 ? 38 : 30;
+  }
   /* Puntuación de un candidato contra el perfil (0-100) + razones */
   function scoreCandidate(cand, profile, opts) {
     opts = opts || {};
     var seed = profile.track, f = profile.features, cf = cand.features;
-    var scene = SCENES[profile.classification.scene];
+    var scene = SCENES[profile.classification.scene] || { label: 'género afín', neighbors: [] };
     var score = 0, reasons = [], parts = 0;
     if (f && cf) {
       var d = featureDist(f, cf);
@@ -957,7 +1292,7 @@
     var candGenreFam = genreFamily(cand.genre);
     var worldClash = (candFam && seedFam && !familyCompat(seedFam, candFam)) ||
       (candGenreFam && seedFam && !familyCompat(seedFam, candGenreFam));
-    if (candScene === profile.classification.scene) { score += 24; reasons.unshift('mismo mundo: ' + scene.label.toLowerCase()); }
+    if (candScene && candScene === profile.classification.scene) { score += 24; reasons.unshift('mismo mundo: ' + scene.label.toLowerCase()); }
     else if (profile.classification.neighbors.indexOf(candScene) >= 0) { score += 13; reasons.unshift('escena vecina: ' + (SCENES[candScene] || {}).label); }
     else if (candScene && candScene !== 'unknown') { score -= 18; }
     parts += 24;
@@ -975,12 +1310,13 @@
        El óptimo es popularidad media-baja; un hit mainstream no se
        cuela por famoso y una desconocida sin género tampoco entra
        (eso lo decide el candado, no la popularidad). */
-    var pop = (typeof cand.popularity === 'number') ? cand.popularity : 55;
-    var disc = (typeof opts.discovery === 'number') ? opts.discovery : 0.78; /* 0 hits, 1 descubrimiento */
-    score += ((1 - disc) * (pop / 100) * 8 + disc * (1 - Math.abs(pop - 35) / 65) * 10);
-    if (pop > 82) score -= (pop - 82) * 0.38 * disc;
-    else if (pop > 68) score -= (pop - 68) * 0.12 * disc;
-    if (pop >= 18 && pop <= 55) reasons.push('poco conocida dentro del género');
+    var pop = popOf(cand);
+    var disc = (typeof opts.discovery === 'number') ? opts.discovery : 0.72; /* mayoría poco conocidas, algunas conocidas */
+    score += ((1 - disc) * (pop / 100) * 8 + disc * (1 - Math.abs(pop - 38) / 62) * 10);
+    if (pop > 86) score -= (pop - 86) * 0.3 * disc;
+    else if (pop >= 56 && pop <= 82) score += 2.5; /* alguna conocida, sin dominar */
+    if (pop >= 15 && pop <= 55) reasons.push('poco conocida dentro del género');
+    else if (pop > 55) reasons.push('conocida dentro del género');
     parts += 10;
     if (opts.energyShift && cf) score -= Math.abs((f ? f.energy : 0.7) + opts.energyShift - cf.energy) * 14;
     if (opts.moodShift && cf) score -= Math.abs((f ? f.valence : 0.5) + opts.moodShift - cf.valence) * 12;
@@ -991,6 +1327,7 @@
     if (/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow|balada|workout|dj mix)\b/.test(norm(cand.title)) &&
         !/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow)\b/.test(norm(seed.title))) score -= 13;
     if (typeof cand._pos === 'number') score += Math.max(0, 5 - cand._pos * 0.3);
+    if (cand._tier === 1) score -= 16; else if (cand._tier >= 2) score -= 30;
     var pct = clamp(Math.round(score / Math.max(parts, 1) * 100), 1, 99);
     if (!f || !cf) pct = Math.min(pct, 64); /* sin audio-features no se presume precisión */
     if (worldClash) pct = Math.min(pct, 32);
@@ -1025,6 +1362,26 @@
           }
         });
         var val = lambda * (c._score / 100) - (1 - lambda) * redundancy;
+        /* Mezcla por tanda de 18: mayoría poco conocidas (pop<=55 o sin
+           dato) y algunas conocidas (pop>55), nunca todo hits ni todo
+           desconocidas si el pool trae de ambas. */
+        var popC = popOf(c);
+        var knownInWindow = 0, windowStart = Math.floor(out.length / 18) * 18;
+        for (var kw = windowStart; kw < out.length; kw++) {
+          var popW = popOf(out[kw]);
+          if (popW > 55) knownInWindow++;
+        }
+        var posInBatch = out.length - windowStart;
+        if (popC > 55 && knownInWindow >= 5) {
+          var littleRemain = pool.some(function (x) {
+            return popOf(x) <= 55;
+          });
+          if (littleRemain) continue;
+          val -= 0.4;
+        }
+        if (popC > 55 && knownInWindow < 4 && posInBatch >= 11) val += 0.22;
+        if (popC <= 55 && knownInWindow < 3 && posInBatch >= 14) val -= 0.22;
+        if (c._tier === 1) val -= 0.18; else if (c._tier >= 2) val -= 0.34;
         if (val > bestVal) { bestVal = val; bestIdx = i; }
       }
       if (bestIdx < 0) {
@@ -1046,8 +1403,8 @@
     track.year = track.year || m.year; track.duration = track.duration || m.duration;
   }
   function enrichWithItunes(track) {
-    if (track.cover && track.preview && track.genre) return Promise.resolve(track);
-    return itunes(track.artist + ' ' + baseTitle(track.title), 6).then(function (list) {
+    if (track.cover && track.preview && track.genre && exactSceneForGenre(track.genre)) return Promise.resolve(track);
+    return itunes(splitArtists(track.artist)[0] + ' ' + baseTitle(track.title), 10).then(function (list) {
       /* Match estricto: jamás copiar el género de otra canción. Una sola
          llamada (antes dos en serie si la primera no casaba). */
       var m = null, bt = baseTitle(track.title), ma = mainArtist(track.artist);
@@ -1101,7 +1458,7 @@
     var chunks = [];
     for (var i = 0; i < ids.length; i += 30) chunks.push(ids.slice(i, i + 30));
     return Promise.all(chunks.map(function (chunk) {
-      return fetchJson('https://api.reccobeats.com/v1/audio-features?ids=' + chunk.join(','), 3500)
+      return fetchJson('https://api.reccobeats.com/v1/audio-features?ids=' + chunk.join(','), 5500)
         .then(function (j) {
           (j.content || []).forEach(function (f) {
             var t = byKey[f.id] || byKey[f.isrc];
@@ -1112,9 +1469,9 @@
   }
   function measureList(list, deadlineMs) {
     var withId = list.filter(function (t) { return t.reccoId || t.isrc; });
-    var without = list.filter(function (t) { return !t.reccoId && !t.isrc && !t.features && !t._featTried; }).slice(0, 42);
-    var jobs = Promise.all([batchFeatures(withId), inBatches(without, 21, enrichFeatures)]);
-    return Promise.race([jobs, delay(deadlineMs || 3800)]).then(function () {
+    var without = list.filter(function (t) { return !t.reccoId && !t.isrc && !t.features && !t._featTried; }).slice(0, 40);
+    var jobs = Promise.all([batchFeatures(withId), inBatches(without, 28, enrichFeatures)]);
+    return Promise.race([jobs, delay(deadlineMs || 6000)]).then(function () {
       list.forEach(function (t) { t.classification = classify(t, t.features || null); });
       return list;
     });
@@ -1124,64 +1481,81 @@
      la misma escena o vecina compatible, con género que no contradiga;
      sin género conocido no se cuela por energía sola. Si faltan afines,
      se devuelven menos resultados: nunca se rellena con otro género. */
-  function passesGate(cand, profile, similarity) {
+  /* Nivel de la candidata dentro de la rama de la canción base:
+     0 = mismo subgénero exacto, 1 = género padre/rama cercana,
+     2 = misma familia con evidencia, -1 = género incompatible.
+     Un género específico distinto (Pop Latino, Balada, Trap, etc.)
+     SIEMPRE es -1 para una base de otro subgénero, comparta idioma o
+     venga de la consulta que venga: así Julieta Venegas jamás entra
+     desde reggaetón. Pero una candidata del mismo subgénero ya no se
+     tira por no traer audio-features a tiempo: eso dejaba vacío. */
+  function gateTier(cand, profile) {
     var seedScene = profile.classification.scene;
-    if (seedScene === 'unknown') return true;
-    var seedFam = SCENE_FAMILY[seedScene];
+    if (seedScene === 'unknown') {
+      var exU = exactSceneForGenre(cand.genre);
+      return exU ? 1 : 2;
+    }
+    var parents = BRANCH_PARENTS[seedScene] || [];
     var candScene = cand.classification ? cand.classification.scene : 'unknown';
+    var exact = exactSceneForGenre(cand.genre);
+    var kind = genericGenreKind(cand.genre);
+    var seedFam = SCENE_FAMILY[seedScene];
     var candFam = SCENE_FAMILY[candScene];
     var gFam = genreFamily(cand.genre);
-    var isNeighbor = profile.classification.neighbors.indexOf(candScene) >= 0;
-    var genreClash = gFam && !familyCompat(seedFam, gFam);
-    var sceneClash = candFam && !familyCompat(seedFam, candFam);
-    if (similarity === 'strict') {
-      /* Candado de SUBGÉNERO exacto: dubstep no recomienda trap ni
-         hardstyle, reggaetón no recomienda pop latino/balada/trap
-         latino, big room no house progresivo. Solo misma escena
-         (dutch house <-> big room, vecino histórico). Nunca se
-         rellena con vecinos ni con el mismo idioma. */
-      var pairOk = (seedScene === 'dutch_house' && candScene === 'big_room') ||
-                   (seedScene === 'big_room' && candScene === 'dutch_house');
-      if (candScene !== seedScene && !pairOk) return false;
-      if (genreClash || sceneClash) return false;
-      var exact = exactSceneForGenre(cand.genre);
-      var kind = genericGenreKind(cand.genre);
-      /* Género específico de otro género: fuera aunque la búsqueda
-         que lo trajo dijera "reggaeton" o comparta idioma. Así un
-         Pop Latino/Balada jamás entra a una base de reggaetón. */
-      if (exact && exact !== seedScene && !pairOk) return false;
-      if (exact === seedScene) return true;
-      /* Urbano Latino solo prueba reggaetón/trap latino/moombahton;
-         la escena ya tuvo que salir de ese género por pulso/voz. */
-      if (kind === 'urban_latin') {
-        if (['reggaeton', 'trap_latino', 'moombahton'].indexOf(seedScene) < 0) return false;
-        return !!(cand.features && cand.classification && cand.classification.margin >= 6);
-      }
-      /* Género genérico (Dance, Pop, Hip-Hop, Latino) o sin género:
-         la procedencia de la consulta no prueba nada. Exige
-         audio-features medidos, misma escena y margen claro sin
-         depender del hint. Sin features, fuera: mejor menos
-         resultados que otro género disfrazado. */
-      if (!cand.features) return false;
-      var marginNeed = (kind === 'electronic' && SCENE_FAMILY[seedScene] === 'electronic') ? 5 : 8;
-      if (!cand.classification || cand.classification.margin < marginNeed) return false;
-      if (kind === 'latin' && seedScene === 'reggaeton') {
+    var pairOk = (seedScene === 'dutch_house' && candScene === 'big_room') ||
+                 (seedScene === 'big_room' && candScene === 'dutch_house') ||
+                 (seedScene === 'dutch_house' && exact === 'big_room') ||
+                 (seedScene === 'big_room' && exact === 'dutch_house');
+    if (exact && exact !== seedScene && parents.indexOf(exact) < 0 && !pairOk) return -1;
+    var titleGenre = exactSceneForGenre(cand.title);
+    if (titleGenre && titleGenre !== seedScene && parents.indexOf(titleGenre) < 0 &&
+        /\b(salsa|bachata|cumbia|balada|mariachi|corrido|banda|reggae|dubstep|hardstyle|techno|trance|metal|jazz|blues|country|funk|disco|anime)\b/.test(norm(cand.title))) return -1;
+    if (candScene !== 'unknown' && candScene !== seedScene &&
+        parents.indexOf(candScene) < 0 && !pairOk &&
+        !(candFam && seedFam && candFam === seedFam)) return -1;
+    if (gFam && seedFam && !familyCompat(seedFam, gFam) &&
+        parents.indexOf(candScene) < 0 && parents.indexOf(exact) < 0) return -1;
+    /* Nivel 0: mismo subgénero por género catalogado o por clasificación
+       (features/hint/palabras), sin género específico que lo contradiga. */
+    if (exact === seedScene || pairOk) return 0;
+    if (candScene === seedScene) {
+      if (kind === 'pop' && ['reggaeton', 'trap_latino', 'dubstep', 'big_room', 'hardstyle', 'metal'].indexOf(seedScene) >= 0) return -1;
+      if (kind === 'electronic' && seedFam !== 'electronic' && seedScene !== 'moombahton') return -1;
+      if (kind === 'hiphop' && ['reggaeton', 'latin_pop', 'balada', 'big_room', 'dubstep', 'salsa', 'banda'].indexOf(seedScene) >= 0) return -1;
+      if (kind === 'latin' && seedScene === 'reggaeton' && cand.features) {
         var cf = cand.features;
-        var dembow = cf.tempo >= 80 && cf.tempo <= 112 && cf.danceability >= 0.70 &&
-          cf.energy >= 0.52 && cf.acousticness <= 0.38 && cf.instrumentalness <= 0.10;
-        if (!dembow) return false;
+        var cfTempo = (cf.tempo >= 156 && cf.tempo <= 228) ? cf.tempo / 2 : cf.tempo;
+        var dembow = cfTempo >= 78 && cfTempo <= 114 && cf.danceability >= 0.66 &&
+          cf.energy >= 0.48 && cf.acousticness <= 0.42 && cf.instrumentalness <= 0.14;
+        if (!dembow) return 1;
       }
-      if (kind === 'pop' && ['reggaeton', 'trap_latino', 'dubstep', 'big_room', 'hardstyle'].indexOf(seedScene) >= 0) return false;
-      if (kind === 'electronic' && SCENE_FAMILY[seedScene] !== 'electronic') return false;
-      if (kind === 'hiphop' && ['reggaeton', 'latin_pop', 'balada', 'big_room', 'dubstep'].indexOf(seedScene) >= 0) return false;
-      return true;
+      var evidence = exact === seedScene || genreWeight(seedScene, cand.genre) >= 8 ||
+        !!cand.features || (cand._hits || 0) >= 2 || kind === 'urban_latin' ||
+        kind === 'regional_generic' || kind === 'tropical';
+      return evidence ? 0 : 1;
     }
-    if (similarity === 'explore') {
-      if ((genreClash || sceneClash) && !isNeighbor) return false;
-      return candScene === seedScene || isNeighbor || familyCompat(seedFam, candFam);
-    }
-    if (genreClash || sceneClash) return false;
-    return candScene === seedScene || isNeighbor || (candFam && candFam === seedFam);
+    /* Nivel 1: rama padre o género genérico que solo prueba esa rama. */
+    if (parents.indexOf(candScene) >= 0 || parents.indexOf(exact) >= 0) return 1;
+    if (kind === 'urban_latin' && ['reggaeton', 'trap_latino', 'moombahton'].indexOf(seedScene) >= 0) return 1;
+    if (kind === 'regional_generic' && seedFam === 'regional') return 1;
+    if (kind === 'tropical' && seedFam === 'tropical') return 1;
+    if (kind === 'electronic' && seedFam === 'electronic') return 1;
+    if (kind === 'hiphop' && (seedFam === 'hiphop' || seedScene === 'trap_latino')) return 1;
+    if (genreWeight(seedScene, cand.genre) >= 14) return 1;
+    if (cand._hint === seedScene && ((cand._hits || 0) >= 2 || cand.genre || cand.features)) return 1;
+    /* Nivel 2: misma familia con alguna evidencia, nunca a ciegas. */
+    if (candFam && seedFam && candFam === seedFam &&
+        (cand._hint || cand.genre || cand.features)) return 2;
+    if (gFam && seedFam && familyCompat(seedFam, gFam) &&
+        (cand._hint === seedScene || genreWeight(seedScene, cand.genre) > 0)) return 2;
+    return -1;
+  }
+  function passesGate(cand, profile, similarity) {
+    var tier = gateTier(cand, profile);
+    cand._tier = tier;
+    if (tier < 0) return false;
+    if (similarity === 'strict') return tier <= 2;
+    return true;
   }
 
   /* Flujo completo rápido: perfil (paralelo) -> consultas SOLO del
@@ -1192,7 +1566,7 @@
   function recommend(seedTrack, opts, onProgress) {
     opts = opts || {};
     var progress = onProgress || function () {};
-    var cacheKey = trackKey(seedTrack) + '|' + (opts.similarity || '') + '|' + (opts.limit || 36);
+    var cacheKey = 'v5|' + trackKey(seedTrack) + '|' + (opts.similarity || '') + '|' + (opts.limit || 36);
     if (recCache[cacheKey]) return Promise.resolve(recCache[cacheKey]);
     progress('Analizando la canción base…');
     return profileSeed(seedTrack).then(function (profile) {
@@ -1200,40 +1574,59 @@
       var scene = SCENES[sceneKey] || null;
       progress(scene ? 'Buscando en el mundo de ' + scene.label.toLowerCase() + '…'
                      : 'Buscando canciones afines…');
-      function tag(list) {
-        (list || []).forEach(function (t, idx) {
-          if (scene) t._hint = sceneKey;
-          if (t._pos == null) t._pos = idx;
-        });
-        return list || [];
+      var seen = {}, pool = [];
+      seen[trackKey(seedTrack)] = true;
+      function tagFor(hint) {
+        return function (list) {
+          (list || []).forEach(function (t, idx) {
+            if (hint && !t._hint) t._hint = hint;
+            if (t._pos == null) t._pos = idx;
+          });
+          return list || [];
+        };
       }
-      function sceneJobs(queries, dzQueries) {
-        var jobs = queries.map(function (q) { return itunes(q, 40).then(tag); });
+      function sceneJobs(hint, queries, dzQueries, dzIndex) {
+        var tag = tagFor(hint);
+        var jobs = (queries || []).map(function (q) { return itunes(q, 80).then(tag); });
         (dzQueries || []).forEach(function (q) {
-          jobs.push(deezerJsonp('/search', { q: q, limit: 40 }).then(function (d) {
+          jobs.push(deezerJsonp('/search', { q: q, limit: 50, index: dzIndex || 0 }).then(function (d) {
             return tag(d && d.data ? d.data.map(fromDeezer) : []);
           }));
         });
         return jobs;
       }
-      var jobs;
-      if (scene && (sceneKey === 'big_room' || sceneKey === 'dutch_house')) {
-        jobs = sceneJobs(SCENES.big_room.queries.slice(0, 12).concat(SCENES.dutch_house.queries.slice(0, 4)),
-          (SCENES.big_room.dzQueries || []).slice(0, 18).concat((SCENES.dutch_house.dzQueries || []).slice(0, 4)));
-      } else if (scene) jobs = sceneJobs(scene.queries.slice(0, 14), (scene.dzQueries || []).slice(0, 18));
-      else {
-        jobs = [itunes(seedTrack.artist, 20)];
-        if (profile.reccoId) jobs.push(reccoRecommend(profile.reccoId, 40));
+      /* Esperar a que lleguen consultas de verdad: antes la carrera de
+         2.3 s cortaba iTunes/Deezer lentos y el pool quedaba en 13
+         canciones -> "no hay resultados". Sale antes si ya hay pool
+         profundo; tope duro para no colgar la pantalla. */
+      function waitJobs(jobs, maxMs, enoughTracks) {
+        var collected = [], doneCount = 0, totalTracks = 0;
+        jobs.forEach(function (j) {
+          j.then(function (list) {
+            collected.push(list); doneCount++;
+            totalTracks += (list || []).length;
+          }, function () { doneCount++; });
+        });
+        return new Promise(function (resolve) {
+          var waited = 0;
+          (function check() {
+            if (doneCount >= jobs.length || waited >= maxMs ||
+                (enoughTracks && totalTracks >= enoughTracks && doneCount >= Math.min(5, jobs.length))) {
+              resolve(collected); return;
+            }
+            waited += 150; setTimeout(check, 150);
+          })();
+        });
       }
-      var seen = {}, pool = [];
-      seen[trackKey(seedTrack)] = true;
       function addPools(pools) {
+        var fresh = [];
         pools.forEach(function (list) { (list || []).forEach(function (t) {
-          if (!t.title || baseTitle(t.title) === baseTitle(seedTrack.title)) return;
+          if (!t.title || !t.artist || baseTitle(t.title) === baseTitle(seedTrack.title)) return;
           var k = trackKey(t);
           if (seen[k]) {
             var prev = seen[k];
             if (typeof prev === 'object') {
+              prev._hits = (prev._hits || 1) + 1;
               prev.cover = prev.cover || t.cover; prev.preview = prev.preview || t.preview;
               prev.genre = prev.genre || t.genre; prev.album = prev.album || t.album;
               prev.year = prev.year || t.year; prev.duration = prev.duration || t.duration;
@@ -1242,8 +1635,10 @@
             }
             return;
           }
-          seen[k] = t; pool.push(t);
+          t._hits = 1;
+          seen[k] = t; pool.push(t); fresh.push(t);
         }); });
+        return fresh;
       }
       function rankPool(list) {
         var seedFam = SCENE_FAMILY[sceneKey];
@@ -1251,18 +1646,21 @@
         return list.slice().sort(function (a, b) {
           function rank(t) {
             var v = 0, gFam = genreFamily(t.genre);
-            if (t.classification.scene === sceneKey) v += 30;
-            if (t._hint === sceneKey) v += 3;
-            if (genreWeight(sceneKey, t.genre) >= 14) v += 12;
-            if (gFam && seedFam && !familyCompat(seedFam, gFam)) v -= 60;
+            var tier = scene ? gateTier(t, profile) : 2;
+            v += tier === 0 ? 34 : tier === 1 ? 14 : tier === 2 ? 2 : -70;
+            if (t.classification.scene === sceneKey) v += 12;
+            if (t._hint === sceneKey) v += 4;
+            v += Math.min(10, (t._hits || 1) * 2);
+            if (genreWeight(sceneKey, t.genre) >= 14) v += 8;
+            if (gFam && seedFam && !familyCompat(seedFam, gFam)) v -= 50;
             if (t.genre) v += 4;
-            if (t.isrc || t.reccoId) v += 6;
-            if (t.preview) v += 4;
-            if (typeof t._pos === 'number') v += Math.max(0, 6 - t._pos * 0.35);
-            if (/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow|workout|mix edit|dj mix)\b/.test(norm(t.title))) v -= 16;
-            if (typeof t.popularity === 'number') v += clamp((70 - t.popularity) / 10, -4, 5); else v += 1;
-            if (isVersion(t)) v -= 8;
-            if (mainArtist(t.artist) === mainArtist(seedTrack.artist)) v -= 4;
+            if (t.isrc || t.reccoId) v += 5;
+            if (t.preview) v += 3;
+            if (typeof t._pos === 'number') v += Math.max(0, 6 - t._pos * 0.2);
+            if (/\b(big room|moombahton|dubstep|hardstyle|festival|phonk|reggaeton|dembow|workout|mix edit|dj mix|karaoke|tribute)\b/.test(norm(t.title))) v -= 14;
+            if (typeof t.popularity === 'number') v += clamp((72 - t.popularity) / 9, -4, 6); else v += 1;
+            if (isVersion(t)) v -= 7;
+            if (mainArtist(t.artist) === mainArtist(seedTrack.artist)) v -= 3;
             return v;
           }
           return rank(b) - rank(a);
@@ -1274,58 +1672,125 @@
           return passesGate(t, profile, opts.similarity);
         }).map(function (t) {
           var sc = scoreCandidate(t, profile, opts);
-          t.pct = sc.pct; t._score = sc.pct - (t.features ? 0 : 10); t.reasons = sc.reasons;
+          t.pct = sc.pct; t._score = sc.pct - (t.features ? 0 : 6); t.reasons = sc.reasons;
           return t;
-        }).sort(function (a, b) { return b._score - a._score; });
+        }).sort(function (a, b) {
+          if ((a._tier || 0) !== (b._tier || 0)) return (a._tier || 0) - (b._tier || 0);
+          return b._score - a._score;
+        });
       }
-      var collected = [];
-      jobs.forEach(function (j) { j.then(function (list) { collected.push(list); }); });
-      return Promise.race([Promise.all(jobs), delay(2300)]).then(function () {
-        addPools(collected);
+      function measureAndScore(fresh) {
+        var rankedFresh = rankPool(fresh).slice(0, 190);
+        var needGenre = rankedFresh.filter(function (t) { return !t.genre; }).slice(0, 44);
+        var genreP = needGenre.length ? inBatches(needGenre, 28, enrichWithItunes) : Promise.resolve();
+        return Promise.race([
+          Promise.all([measureList(rankedFresh, 4800), genreP]),
+          delay(5600)
+        ]).then(function () {
+          rankedFresh.forEach(function (t) { t.classification = classify(t, t.features || null); });
+          return scoreAll(pool);
+        });
+      }
+      function tier0Count(scored) {
+        return scored.filter(function (t) { return (t._tier || 0) === 0; }).length;
+      }
+      function generatedQueries(sc) {
+        var base = sc.label.split('/')[0].trim().toLowerCase();
+        var w = sc.words && sc.words[0] ? sc.words[0] : base;
+        return [base + ' clasico', base + ' nuevo', base + ' underground',
+          base + ' romantico', w + ' nuevo', w + ' clasico',
+          base + ' en espanol', base + ' hits'];
+      }
+      /* Etapa 1: subgénero exacto, consultas profundas en paralelo +
+         recomendación de ReccoBeats filtrada por el mismo candado. */
+      var jobs;
+      if (scene && (sceneKey === 'big_room' || sceneKey === 'dutch_house')) {
+        jobs = sceneJobs(sceneKey,
+          SCENES.big_room.queries.slice(0, 10).concat(SCENES.dutch_house.queries.slice(0, 3)),
+          (SCENES.big_room.dzQueries || []).slice(0, 14).concat((SCENES.dutch_house.dzQueries || []).slice(0, 3)));
+      } else if (scene) {
+        jobs = sceneJobs(sceneKey, scene.queries.slice(0, 9), (scene.dzQueries || []).slice(0, 12));
+      } else {
+        jobs = [itunes(seedTrack.artist, 50).then(tagFor(null)),
+                itunes(seedTrack.title + ' ' + seedTrack.artist, 25).then(tagFor(null))];
+      }
+      if (profile.reccoId) {
+        jobs.push(reccoRecommend(profile.reccoId, 50).then(tagFor(sceneKey)));
+      }
+      return waitJobs(jobs, 6200, 210).then(function (pools) {
+        var fresh = addPools(pools);
         progress('Midiendo candidatas contra la canción…');
-        var rankedPool = rankPool(pool);
-        var first = rankedPool.slice(0, 170);
-        var rest = rankedPool.slice(170, 300);
-        var needGenre = first.filter(function (t) { return !t.genre; }).slice(0, 90);
-        var genreP = needGenre.length ? inBatches(needGenre, 24, enrichWithItunes) : Promise.resolve();
-        return Promise.race([Promise.all([measureList(first, 3600), genreP]), delay(4000)]).then(function () {
-          first.forEach(function (t) { t.classification = classify(t, t.features || null); });
-          var scored = scoreAll(first);
-          if (scored.length < 72 && rest.length) {
-            return measureList(rest, 2400).then(function () { return scoreAll(first.concat(rest)); });
-          }
-          return scored;
-        }).then(function (scored) {
-          /* Si el subgénero deja pocas, más consultas del MISMO subgénero
-             en paralelo; jamás rellenar con vecinos. */
-          if (scored.length >= 54 || !scene) return scored;
-          var extra = scene.queries.slice(14);
-          if (!extra.length) extra = [scene.label.split('/')[0].trim() + ' ' + (scene.words[0] || '')];
-          var extraJobs = sceneJobs(extra.length ? extra : [scene.label.split('/')[0].trim()], (scene.dzQueries || []).slice(16));
-          var collected2 = [];
-          extraJobs.forEach(function (j) { j.then(function (list) { collected2.push(list); }); });
-          return Promise.race([Promise.all(extraJobs), delay(2300)]).then(function () { var pools2 = collected2;
-            var before = pool.length;
-            addPools(pools2);
-            var fresh = rankPool(pool.slice(before)).slice(0, 130);
-            if (!fresh.length) return scored;
-            return measureList(fresh, 2600).then(function () {
-              return scoreAll(first.concat(rest).concat(fresh));
-            });
-          });
-        }).then(function (scored) {
-          var floor = opts.similarity === 'strict' ? 44 : opts.similarity === 'explore' ? 30 : 40;
-          var filtered = scored.filter(function (t) { return t.pct >= floor; });
-          if (filtered.length < 60) filtered = scored;
-          var ranked = diversify(filtered, { similarity: opts.similarity, limit: opts.limit || 140 });
-          var needCover = ranked.slice(0, 36).filter(function (t) { return !t.cover || !t.preview; });
-          var enrichP = needCover.length ? inBatches(needCover, 12, enrichWithItunes) : Promise.resolve();
-          return Promise.race([enrichP, delay(600)]).then(function () {
-            if (opts.onlyPreview) ranked = ranked.filter(function (t) { return t.preview; });
-            var out = { profile: profile, results: ranked, poolSize: pool.length };
-            recCache[cacheKey] = out;
-            return out;
-          });
+        return measureAndScore(fresh);
+      }).then(function (scored) {
+        /* Etapa 2: más consultas del MISMO subgénero (offset Deezer +
+           términos generados) si el exacto no llena varias tandas. */
+        if (!scene || tier0Count(scored) >= 40 || scored.length >= 72) return scored;
+        var extraQ = scene.queries.slice(10).concat(generatedQueries(scene));
+        var extraJobs = sceneJobs(sceneKey, extraQ.slice(0, 10),
+          (scene.dzQueries || []).slice(6, 20), 50);
+        return waitJobs(extraJobs, 6500, 260).then(function (pools) {
+          var fresh = addPools(pools);
+          if (!fresh.length) return scored;
+          return measureAndScore(fresh);
+        });
+      }).then(function (scored) {
+        /* Etapa 3: género padre / rama cercana, solo si el exacto no
+           alcanza. Nunca un género incompatible. */
+        if (!scene || scored.length >= 54) return scored;
+        var parents = (BRANCH_PARENTS[sceneKey] || []).slice(0, 3);
+        if (!parents.length) return scored;
+        var jobs3 = [];
+        parents.forEach(function (pk) {
+          var ps = SCENES[pk];
+          if (!ps) return;
+          jobs3 = jobs3.concat(sceneJobs(pk, ps.queries.slice(0, 4),
+            (ps.dzQueries || []).slice(0, 5)));
+        });
+        return waitJobs(jobs3, 6500, 240).then(function (pools) {
+          var fresh = addPools(pools);
+          if (!fresh.length) return scored;
+          return measureAndScore(fresh);
+        });
+      }).then(function (scored) {
+        /* Etapa 4: familia completa (otros subgéneros de la misma
+           familia) como último recurso antes que vacío. */
+        if (!scene || scored.length >= 54) return scored;
+        var fam = SCENE_FAMILY[sceneKey];
+        var famScenes = Object.keys(SCENES).filter(function (k) {
+          return SCENE_FAMILY[k] === fam && k !== sceneKey &&
+            (BRANCH_PARENTS[sceneKey] || []).indexOf(k) < 0;
+        }).slice(0, 4);
+        if (!famScenes.length) return scored;
+        var jobs4 = [];
+        famScenes.forEach(function (fk) {
+          jobs4 = jobs4.concat(sceneJobs(fk, SCENES[fk].queries.slice(0, 3),
+            (SCENES[fk].dzQueries || []).slice(0, 4)));
+        });
+        return waitJobs(jobs4, 6000, 200).then(function (pools) {
+          var fresh = addPools(pools);
+          if (!fresh.length) return scored;
+          return measureAndScore(fresh);
+        });
+      }).then(function (scored) {
+        /* Si el exacto llena de sobra, fuera la rama padre: primero
+           siempre el mismo género exacto. */
+        if (tier0Count(scored) >= 72) {
+          scored = scored.filter(function (t) { return (t._tier || 0) === 0; });
+        }
+        scored = scored.filter(function (t) { return gateTier(t, profile) >= 0; });
+        scored.forEach(function (t) { t._tier = gateTier(t, profile); });
+        var floor = opts.similarity === 'strict' ? 36 : opts.similarity === 'explore' ? 28 : 34;
+        var filtered = scored.filter(function (t) { return t.pct >= floor || (t._tier || 0) === 0; });
+        if (filtered.length < 54) filtered = scored;
+        var ranked = diversify(filtered, { similarity: opts.similarity, limit: opts.limit || 140 });
+        var needCover = ranked.slice(0, 54).filter(function (t) { return !t.cover || !t.preview; });
+        var enrichP = needCover.length ? inBatches(needCover, 18, enrichWithItunes) : Promise.resolve();
+        return Promise.race([enrichP, delay(1800)]).then(function () {
+          ranked = ranked.filter(function (t) { return gateTier(t, profile) >= 0; });
+          if (opts.onlyPreview) ranked = ranked.filter(function (t) { return t.preview; });
+          var out = { profile: profile, results: ranked, poolSize: pool.length };
+          recCache[cacheKey] = out;
+          return out;
         });
       });
     });
@@ -1402,7 +1867,9 @@
     SCENES: SCENES, classify: classify, moodLabel: moodLabel, profileSeed: profileSeed,
     scoreCandidate: scoreCandidate, diversify: diversify, recommend: recommend,
     searchCatalog: searchCatalog, itunes: itunes, _cache: cache, _jsonp: jsonp,
-    _genreFamily: genreFamily, _sceneFamily: SCENE_FAMILY, _familyCompat: familyCompat, _passesGate: passesGate,
+    _genreFamily: genreFamily, _sceneFamily: SCENE_FAMILY, _familyCompat: familyCompat, _passesGate: passesGate, _gateTier: gateTier,
+    _branchParents: BRANCH_PARENTS,
+    _tagCandidates: function (list, hint) { (list || []).forEach(function (t, i) { if (hint && !t._hint) t._hint = hint; if (t._pos == null) t._pos = i; t._hits = (t._hits || 0) + 1; }); return list; },
     _enrichFeatures: enrichFeatures, _enrichWithItunes: enrichWithItunes, _inBatches: inBatches, _measureList: measureList, _clearCaches: function () { recCache = {}; profileCache = {}; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.RadarEngine = api;
@@ -1901,7 +2368,7 @@
         const seed = toEngineTrack(seedTrack);
         const out = await RadarEngine.recommend(seed, {
           similarity: 'strict',
-          discovery: 0.78,
+          discovery: 0.72,
           limit: 140
         });
         if (reqId !== state.recRequestId) return [];
@@ -2302,6 +2769,7 @@
             });
             itWaves.forEach((list) => (list || []).forEach(addRaw));
 
+            RadarEngine._tagCandidates(rawPool, sceneKey);
             rawPool.forEach((t) => { t.classification = RadarEngine.classify(t, null); });
             rawPool.sort((a, b) => {
               const rank = (t) => (t.classification.scene === sceneKey ? 30 :
@@ -2326,13 +2794,13 @@
               .filter((t) => RadarEngine._passesGate(t, profile, 'strict'))
               .map((t) => {
                 const sc = RadarEngine.scoreCandidate(t, profile, {
-                  similarity: 'strict', discovery: 0.78
+                  similarity: 'strict', discovery: 0.72
                 });
                 t.pct = sc.pct;
                 t._score = sc.pct - (t.features ? 0 : 18);
                 return t;
               })
-              .filter((t) => t.pct >= 44)
+              .filter((t) => t.pct >= 36 || (t._tier || 0) === 0)
               .sort((a, b) => b._score - a._score);
 
             const ranked = RadarEngine.diversify(scored, {
